@@ -4,7 +4,7 @@ DEFT holds two **PartyFact** [Omnigent](https://isaac.databricks.com) workflow t
 
 | File | What it is |
 |---|---|
-| [`getting-started.html`](getting-started.html) | **Start here.** Installs, setup, running and cloning, with diagrams. Download it and open it in a browser |
+| [`getting-started.html`](https://datasciencemonkey.github.io/deft/getting-started.html) | **Start here, [read it online](https://datasciencemonkey.github.io/deft/getting-started.html).** Installs, setup, running and cloning, with diagrams |
 | [`workflows/partyfact-base.workflow.json`](workflows/partyfact-base.workflow.json) | **PartyFact (Base):** 9 gated steps, one item at a time |
 | [`workflows/partyfact-parallel.workflow.json`](workflows/partyfact-parallel.workflow.json) | **PartyFact Parallel:** the same steps, but build → PR runs for up to floor(vCPUs/2) items at once |
 
@@ -18,7 +18,7 @@ DEFT holds two **PartyFact** [Omnigent](https://isaac.databricks.com) workflow t
 3. **Run** it from your repo:
    > Run the PartyFact (Base) workflow. Factory `<name>`, repo `<owner>/<repo>`, profile `logfood`, tracker `github`.
 
-The full steps are in [`getting-started.html`](getting-started.html).
+The full steps are in the [getting-started guide](https://datasciencemonkey.github.io/deft/getting-started.html).
 
 ## FAQ
 
