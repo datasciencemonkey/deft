@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEFT: Databricks Enterprise Factory Templates, getting started</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lava:#FF3621; --lava-d:#D42B19; --navy:#1B3139; --oat-l:#F9F7F4; --oat-m:#EEEDE9; --muted:#5A6F77; --line:#DAD6CE;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--oat-l);color:var(--navy);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:var(--lava-d)}
+code{font-family:var(--mono);font-size:.88em;background:var(--oat-m);padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.brand{font-weight:700;color:var(--lava);font-size:18px;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:#fff;font-weight:500;margin-left:8px;font-size:14px;opacity:.85}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.links::-webkit-scrollbar{display:none}
+.links a{color:#D9E0E2;text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px;white-space:nowrap}
+.links a:hover{background:rgba(255,255,255,.12);color:#fff}
+@media(max-width:640px){.brand span{display:none}}
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:56px 0 64px}
+.hero h1{font-size:clamp(32px,6vw,52px);line-height:1.08;margin:0 0 16px;letter-spacing:-.025em;max-width:14em}
+.hero h1 em{font-style:normal;color:var(--lava)}
+.hero p{font-size:18px;max-width:40em;color:#D9E0E2;margin:0 0 12px}
+.pill{display:inline-block;border:1px solid var(--lava);color:#FFB4A9;border-radius:99px;padding:3px 12px;font-size:13px;margin-top:8px}
+/* sections */
+section{padding:48px 0 8px}
+h2{font-size:clamp(24px,4vw,32px);letter-spacing:-.02em;margin:0 0 6px}
+h2 .n{color:var(--lava);font-family:var(--mono);font-size:.7em;margin-right:8px}
+h3{font-size:18px;margin:28px 0 8px}
+.sub{color:var(--muted);margin:0 0 20px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.cards{grid-template-columns:1fr}}
+.card{background:var(--oat-m);border-radius:12px;padding:22px;border-top:4px solid var(--navy)}
+.card.p{border-top-color:var(--lava)}
+.card h3{margin:0 0 6px}
+.card p{margin:0;color:var(--navy)}
+.tablewrap{overflow-x:auto;border-radius:12px;background:var(--oat-m)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{background:var(--navy);color:#fff;font-weight:500;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;width:22%}
+td .code{margin:6px 0}
+.callout{border-left:4px solid var(--lava);background:#fff;border-radius:0 10px 10px 0;padding:14px 18px;margin:20px 0;box-shadow:0 1px 0 var(--line)}
+.callout b{color:var(--lava-d)}
+/* code */
+.code{position:relative;background:var(--navy);color:#EDF1F2;border-radius:10px;margin:8px 0}
+.code pre{margin:0;padding:12px 70px 12px 14px;overflow-x:auto;font-family:var(--mono);font-size:13.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.copy{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:6px;font:500 12px var(--sans);padding:4px 9px;cursor:pointer}
+.copy:hover{background:var(--lava);border-color:var(--lava)}
+.copy:focus-visible,.links a:focus-visible{outline:2px solid var(--lava);outline-offset:2px}
+/* steps */
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 22px 52px}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--lava);color:#fff;font-weight:700;display:grid;place-items:center}
+ol.steps>li::after{content:"";position:absolute;left:16px;top:40px;bottom:6px;width:2px;background:var(--line)}
+ol.steps>li:last-child::after{display:none}
+ol.steps h3{margin:3px 0 6px}
+ul.tight{margin:6px 0;padding-left:20px}
+ul.tight li{margin:3px 0}
+ul.check{list-style:none;padding:0;margin:0}
+ul.check li{position:relative;padding:8px 0 8px 32px;border-bottom:1px solid var(--line)}
+ul.check li::before{content:"";position:absolute;left:2px;top:12px;width:16px;height:16px;border:2px solid var(--lava);border-radius:4px}
+/* figures */
+figure{margin:20px 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+figure svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
+figcaption{font-weight:700;margin:0 0 10px}
+svg text{font-family:var(--sans)}
+footer{margin-top:56px;background:var(--navy);color:#D9E0E2;padding:28px 0;font-size:14px}
+footer code{background:rgba(255,255,255,.12);color:#fff}
+footer .brand{display:inline}
+
+td .code pre{white-space:pre-wrap;overflow-wrap:anywhere}
+table{min-width:0;table-layout:auto}
+@media(max-width:700px){
+ thead{display:none}
+ table,tbody,tr,td{display:block;width:100%}
+ tr{padding:10px 0;border-bottom:1px solid var(--line)}
+ td{border:0;padding:6px 14px}
+ td:first-child{width:100%;font-size:17px}
+ td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:2px}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+  <div class="brand">databricks<span>DEFT · Enterprise Factory Templates</span></div>
+  <div class="links">
+    <a href="#fit">Overview</a><a href="#installs">1 Installs</a><a href="#setup">2 Setup</a><a href="#parallel">3 Parallel</a><a href="#clone">4 Clone</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <h1>Run AI software factories <em>on Databricks.</em></h1>
+  <p>Two Omnigent workflow templates for Claude Code on your Arca.</p>
+  <p>The Director plans, builds with strict TDD in isolated git worktrees, verifies in the real running app, and opens PRs.</p>
+  <span class="pill">It never auto-merges.</span>
+</div></header>
+
+<main class="wrap">
+
+<section id="fit">
+  <h2>Overview</h2>
+  <p class="sub">Two templates. Start with Base.</p>
+  <div class="cards">
+    <div class="card"><h3>PartyFact (Base)</h3><p>9 gated steps, one work item at a time. Use it to start.</p></div>
+    <div class="card p"><h3>PartyFact Parallel</h3><p>Identical steps, but steps 5&ndash;7 (build &rarr; learnings &rarr; PR) run for up to floor(vCPUs/2) independent items at once, each in its own worktree. <code>parallel: 1</code> (the default) behaves exactly like Base.</p></div>
+  </div>
+
+  <figure>
+    <figcaption>How it fits together</figcaption>
+    <svg viewBox="0 0 520 470" role="img" aria-labelledby="t1">
+      <title id="t1">You connect through Omnigent to your Arca, where the Director runs Claude Code with Superpowers, uses git worktrees, and opens GitHub PRs you merge. The Director also uses the Databricks CLI and Genie One.</title>
+      <defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B3139"/></marker></defs>
+      <rect x="20" y="10" width="480" height="56" rx="10" fill="#EEEDE9" stroke="#1B3139" stroke-width="2"/>
+      <text x="260" y="44" text-anchor="middle" font-size="16" font-weight="700" fill="#1B3139">You (desktop or phone)</text>
+      <path d="M260 66V96" stroke="#1B3139" stroke-width="2.5" marker-end="url(#a1)"/>
+      <rect x="20" y="100" width="480" height="56" rx="10" fill="#1B3139"/>
+      <text x="260" y="134" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Omnigent (isaac.databricks.com)</text>
+      <path d="M260 156V186" stroke="#1B3139" stroke-width="2.5" marker-end="url(#a1)"/>
+      <rect x="20" y="190" width="350" height="270" rx="12" fill="#F9F7F4" stroke="#FF3621" stroke-width="2.5"/>
+      <text x="36" y="216" font-size="15" font-weight="700" fill="#D42B19">Your Arca (Omnigent host)</text>
+      <rect x="36" y="232" width="318" height="76" rx="10" fill="#FF3621"/>
+      <text x="195" y="262" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Director</text>
+      <text x="195" y="284" text-anchor="middle" font-size="13" fill="#fff">a Claude Code session with Superpowers</text>
+      <path d="M195 308V352" stroke="#1B3139" stroke-width="2.5" marker-end="url(#a1)"/>
+      <rect x="36" y="356" width="130" height="86" rx="10" fill="#EEEDE9" stroke="#1B3139" stroke-width="2"/>
+      <text x="101" y="404" text-anchor="middle" font-size="15" font-weight="700" fill="#1B3139">git worktrees</text>
+      <path d="M166 399H224" stroke="#1B3139" stroke-width="2.5" marker-end="url(#a1)"/>
+      <rect x="228" y="356" width="126" height="86" rx="10" fill="#1B3139"/>
+      <text x="291" y="392" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">GitHub PRs</text>
+      <text x="291" y="414" text-anchor="middle" font-size="13" fill="#fff">(you merge)</text>
+      <path d="M354 270H396" stroke="#1B3139" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#a1)"/>
+      <text x="377" y="262" text-anchor="middle" font-size="11" fill="#5A6F77" dy="-14">uses</text>
+      <rect x="400" y="222" width="100" height="96" rx="10" fill="#EEEDE9" stroke="#1B3139" stroke-width="2"/>
+      <text x="450" y="254" text-anchor="middle" font-size="14" font-weight="700" fill="#1B3139">Databricks</text>
+      <text x="450" y="274" text-anchor="middle" font-size="14" font-weight="700" fill="#1B3139">CLI +</text>
+      <text x="450" y="294" text-anchor="middle" font-size="14" font-weight="700" fill="#1B3139">Genie One</text>
+    </svg>
+  </figure>
+
+  <figure>
+    <figcaption>PartyFact (Base): 9 steps</figcaption>
+    <svg viewBox="0 0 520 540" role="img" aria-labelledby="t2">
+      <title id="t2">Nine gated steps in order. Steps 5 to 7, build, learnings, and final review plus PR, form an inner loop that repeats per work item.</title>
+      <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B3139"/></marker>
+      <marker id="a2r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FF3621"/></marker></defs>
+      <rect x="6" y="238" width="340" height="170" rx="12" fill="#FFE9E6" stroke="#FF3621" stroke-width="2" stroke-dasharray="6 4"/>
+      <g font-size="15" font-weight="500">
+        <rect x="20" y="10" width="310" height="44" rx="8" fill="#1B3139"/><text x="36" y="38" fill="#fff">1  Preflight + init</text>
+        <rect x="20" y="64" width="310" height="44" rx="8" fill="#1B3139"/><text x="36" y="92" fill="#fff">2  Interview + Opus READY gate</text>
+        <rect x="20" y="118" width="310" height="44" rx="8" fill="#1B3139"/><text x="36" y="146" fill="#fff">3  Harness + queue work items</text>
+        <rect x="20" y="172" width="310" height="44" rx="8" fill="#1B3139"/><text x="36" y="200" fill="#fff">4  Design spec + TDD plan</text>
+        <rect x="20" y="248" width="310" height="44" rx="8" fill="#FF3621"/><text x="36" y="276" fill="#fff">5  Build: TDD in worktree + CUJ</text>
+        <rect x="20" y="302" width="310" height="44" rx="8" fill="#FF3621"/><text x="36" y="330" fill="#fff">6  Capture learnings</text>
+        <rect x="20" y="356" width="310" height="44" rx="8" fill="#FF3621"/><text x="36" y="384" fill="#fff">7  Final review + open PR</text>
+        <rect x="20" y="426" width="310" height="44" rx="8" fill="#EEEDE9" stroke="#1B3139" stroke-width="2"/><text x="36" y="454" fill="#1B3139">8  Expert panel (optional)</text>
+        <rect x="20" y="480" width="310" height="44" rx="8" fill="#1B3139"/><text x="36" y="508" fill="#fff">9  Report results</text>
+      </g>
+      <g stroke="#1B3139" stroke-width="2.5" marker-end="url(#a2)">
+        <path d="M175 54V62"/><path d="M175 108V116"/><path d="M175 162V170"/><path d="M175 216V246"/>
+        <path d="M175 292V300"/><path d="M175 346V354"/><path d="M175 400V424"/><path d="M175 470V478"/>
+      </g>
+      <path d="M346 380H380V272H350" fill="none" stroke="#FF3621" stroke-width="3" marker-end="url(#a2r)"/>
+      <text x="364" y="248" font-size="15" font-weight="700" fill="#D42B19">Inner loop</text>
+      <text x="364" y="266" font-size="0"> </text>
+      <text x="392" y="300" font-size="13" fill="#1B3139">steps 5&#8211;7</text>
+      <text x="392" y="320" font-size="13" fill="#1B3139">repeat per</text>
+      <text x="392" y="340" font-size="13" fill="#1B3139">work item</text>
+    </svg>
+  </figure>
+
+  <figure>
+    <figcaption>PartyFact Parallel: same steps, the inner loop runs N at once</figcaption>
+    <svg viewBox="0 0 520 640" role="img" aria-labelledby="t3">
+      <title id="t3">The Director runs steps 1 to 4, then fans out to N worker lanes. Each lane has its own worktree and branch, SDD plus TDD, learnings, final review, PR, and CI. Lanes merge back to the Director, the only writer of state, which refills free slots, then runs steps 8 and 9. N equals min of parallel and floor of vCPUs over 2.</title>
+      <defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1B3139"/></marker></defs>
+      <rect x="20" y="10" width="480" height="60" rx="10" fill="#1B3139"/>
+      <text x="260" y="38" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Director: steps 1&#8211;4</text>
+      <text x="260" y="58" text-anchor="middle" font-size="13" fill="#D9E0E2">preflight, interview, harness, plan</text>
+      <path d="M40 70V90" stroke="#1B3139" stroke-width="2.5"/>
+      <path d="M40 90V400" stroke="#FF3621" stroke-width="3"/>
+      <g stroke="#FF3621" stroke-width="3" marker-end="url(#a3)">
+        <path d="M40 140H72"/><path d="M40 250H72"/><path d="M40 360H72"/>
+      </g>
+      <g>
+        <rect x="76" y="94" width="424" height="92" rx="10" fill="#FFE9E6" stroke="#FF3621" stroke-width="2"/>
+        <text x="90" y="118" font-size="14" font-weight="700" fill="#D42B19">Worker lane 1</text>
+        <text x="90" y="142" font-size="13" fill="#1B3139">own worktree + branch &#8594; SDD + TDD &#8594;</text>
+        <text x="90" y="162" font-size="13" fill="#1B3139">learnings &#8594; final review &#8594; PR &#8594; CI</text>
+        <rect x="76" y="204" width="424" height="92" rx="10" fill="#FFE9E6" stroke="#FF3621" stroke-width="2"/>
+        <text x="90" y="228" font-size="14" font-weight="700" fill="#D42B19">Worker lane 2</text>
+        <text x="90" y="252" font-size="13" fill="#1B3139">own worktree + branch &#8594; SDD + TDD &#8594;</text>
+        <text x="90" y="272" font-size="13" fill="#1B3139">learnings &#8594; final review &#8594; PR &#8594; CI</text>
+        <rect x="76" y="314" width="424" height="92" rx="10" fill="#FFE9E6" stroke="#FF3621" stroke-width="2"/>
+        <text x="90" y="338" font-size="14" font-weight="700" fill="#D42B19">Worker lane N</text>
+        <text x="90" y="362" font-size="13" fill="#1B3139">own worktree + branch &#8594; SDD + TDD &#8594;</text>
+        <text x="90" y="382" font-size="13" fill="#1B3139">learnings &#8594; final review &#8594; PR &#8594; CI</text>
+      </g>
+      <path d="M40 400V430" stroke="#FF3621" stroke-width="3" marker-end="url(#a3)"/>
+      <rect x="20" y="434" width="480" height="76" rx="10" fill="#1B3139"/>
+      <text x="260" y="464" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Director merges lanes back</text>
+      <text x="260" y="488" text-anchor="middle" font-size="13" fill="#D9E0E2">only writer of state; refills free slots</text>
+      <path d="M260 510V534" stroke="#1B3139" stroke-width="2.5" marker-end="url(#a3)"/>
+      <rect x="20" y="538" width="480" height="44" rx="10" fill="#EEEDE9" stroke="#1B3139" stroke-width="2"/>
+      <text x="260" y="566" text-anchor="middle" font-size="15" font-weight="700" fill="#1B3139">Steps 8&#8211;9: expert panel, report</text>
+      <text x="260" y="616" text-anchor="middle" font-size="14" font-weight="700" fill="#D42B19">N = min(parallel, floor(vCPUs/2))</text>
+    </svg>
+  </figure>
+</section>
+
+<section id="installs">
+  <h2><span class="n">1</span>Mandatory installs</h2>
+  <p class="sub">Install, then check.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>What</th><th>Install</th><th>Check</th></tr></thead>
+    <tbody>
+    <tr><td data-label="What">Classic Arca running an Omnigent host</td>
+      <td data-label="Install"><div class="code"><pre>isaac omni start</pre></div>Signs in and registers the machine. Or run it as a service:<div class="code"><pre>omnigent host enable</pre></div></td>
+      <td data-label="Check"><code>omnigent host status</code></td></tr>
+    <tr><td data-label="What">Claude Code + the Superpowers plugin</td>
+      <td data-label="Install">Inside Claude Code:<div class="code"><pre>/plugin install superpowers@anthropic-plugin-directory</pre></div></td>
+      <td data-label="Check">Skills must be listed:
+        <ul class="tight"><li>brainstorming</li><li>writing-plans</li><li>using-git-worktrees</li><li>subagent-driven-development</li><li>test-driven-development</li><li>verification-before-completion</li><li>finishing-a-development-branch</li></ul>
+        Parallel also needs <code>dispatching-parallel-agents</code>.</td></tr>
+    <tr><td data-label="What">Databricks CLI &ge; 1.31.0 with Genie</td>
+      <td data-label="Install"><div class="code"><pre>databricks auth login --profile &lt;profile&gt;</pre></div>You run it yourself. Default profile for Genie One: <code>logfood</code>.</td>
+      <td data-label="Check"><div class="code"><pre>databricks --version
+databricks genie ask --help
+databricks current-user me --profile &lt;profile&gt;</pre></div></td></tr>
+    <tr><td data-label="What">GitHub CLI</td>
+      <td data-label="Install"><div class="code"><pre>gh auth login</pre></div>You run it yourself.</td>
+      <td data-label="Check"><code>gh auth status</code><br>Must show the same account that pushes.</td></tr>
+    <tr><td data-label="What">Optional: oh-my-claudecode</td>
+      <td data-label="Install">Alternative engine:<div class="code"><pre>/plugin marketplace add https://github.com/Yeachan-Heo/oh-my-claudecode
+/plugin install oh-my-claudecode
+/omc-setup</pre></div></td><td data-label="Check">&ndash;</td></tr>
+    <tr><td data-label="What">Optional: Jira MCP</td><td data-label="Install">Only if work items come from Jira.</td><td data-label="Check">&ndash;</td></tr>
+    <tr><td data-label="What">Optional: Chrome</td><td data-label="Install">At <code>/usr/bin/google-chrome</code>. Used for Playwright checks of web UIs. Preinstalled on Arca.</td><td data-label="Check">&ndash;</td></tr>
+    </tbody></table></div>
+  <div class="callout"><b>Run interactive logins yourself.</b> In Claude Code type <code>! gh auth login</code>. Never paste tokens into a session.</div>
+</section>
+
+<section id="setup">
+  <h2><span class="n">2</span>Setup</h2>
+  <p class="sub">Six steps.</p>
+  <ol class="steps">
+    <li><h3>Pick a git identity for each repo</h3>
+      <ul class="tight">
+        <li><b>Personal GitHub:</b> this should answer "Hi &lt;you&gt;!"
+          <div class="code"><pre>ssh -T git@github.com-ghec</pre></div>
+          Then point the remote at it:
+          <div class="code"><pre>git remote set-url origin git@github.com-ghec:&lt;you&gt;/&lt;repo&gt;.git</pre></div></li>
+        <li><b>Databricks (EMU) account:</b> works on Arca with no setup.
+          <div class="code"><pre>git@github.com:&lt;databricks-org&gt;/&lt;repo&gt;.git</pre></div></li>
+        <li><b>Either way,</b> set the repo-local author:
+          <div class="code"><pre>git config user.name "&lt;name&gt;"
+git config user.email "&lt;email&gt;"</pre></div></li>
+      </ul>
+      <p>Plain github.com on an Arca is always your EMU <code>_data</code> account.</p></li>
+    <li><h3>Keep the Arca awake</h3>
+      Run on your <b>Mac</b>:
+      <div class="code"><pre>arca extend workweek</pre></div>
+      Or <code>overnight</code>. Arcas stop after 60 minutes idle. An instance lives at most 7 days.</li>
+    <li><h3>Import both templates into Omnigent</h3>
+      Sharing is off on isaac.databricks.com, so each person imports. Open any Omnigent session:
+      <div class="code"><pre>isaac omni claude</pre></div>
+      Send:
+      <div class="code"><pre>Read `workflows/partyfact-base.workflow.json` from this kit and save it as my workflow with `sys_workflow_save`, using its name, description and steps verbatim. Don't run it.</pre></div>
+      Repeat for <code>partyfact-parallel.workflow.json</code>. On <code>name_taken</code>, save under a new name.</li>
+    <li><h3>Run it</h3>
+      <div class="code"><pre>cd ~/src/&lt;repo&gt; &amp;&amp; isaac omni claude</pre></div>
+      Then send:
+      <div class="code"><pre>Run the PartyFact (Base) workflow. Factory `&lt;name&gt;`, repo `&lt;owner&gt;/&lt;repo&gt;`, profile `logfood`, tracker `github`.</pre></div>
+      <ul class="tight"><li>Trackers: <code>github</code>, <code>jira</code> or <code>prompt</code></li><li>PR style: ready or draft</li><li>Watch mode: on or off</li></ul></li>
+    <li><h3>First run</h3>
+      <ul class="tight"><li>You answer a short Director interview, once.</li><li>It writes <code>.factory/&lt;name&gt;/FACTORY.md</code> (git-ignored).</li><li>It must pass an Opus READY gate.</li></ul></li>
+    <li><h3>Steer</h3>
+      <ul class="tight">
+        <li><code>factory off</code> / <code>factory on</code></li>
+        <li><code>On PR #42, ...</code> to request changes</li>
+        <li>The dashboard opens beside the chat on desktop and phone.</li>
+        <li>You review and merge PRs yourself.</li>
+      </ul></li>
+  </ol>
+</section>
+
+<section id="parallel">
+  <h2><span class="n">3</span>Go parallel</h2>
+  <p class="sub">Say it, or set it.</p>
+  <div class="code"><pre>Run the PartyFact Parallel workflow on `&lt;owner&gt;/&lt;repo&gt;` with parallel: 3</pre></div>
+  <p>Or put <code>parallel: 3</code> in <code>FACTORY.md</code>. <code>auto</code> means the cap.</p>
+  <p><b>The cap is floor(vCPUs/2).</b> That is 4 on an 8-vCPU Arca.</p>
+  <h3>You get fewer workers when</h3>
+  <ul class="check">
+    <li>It's the first run. It stays at 1 until <code>AGENTS.md</code>, <code>.gitignore</code> and <code>project-knowhow/README.md</code> are on main.</li>
+    <li>Items touch the same files, or share a deploy target, port or database. Those wait.</li>
+    <li>The Director isn't running in the repo's main folder.</li>
+  </ul>
+</section>
+
+<section id="clone">
+  <h2><span class="n">4</span>Clone it for your own factory</h2>
+  <p class="sub">Checklist.</p>
+  <ul class="check">
+    <li>Save a copy under a new name (e.g. "PartyFact (Base) + DABs deploy"). Never edit the original, so runs stay comparable.</li>
+    <li>Keep step ids stable. Add new steps with <code>depends_on</code>.</li>
+    <li>Limits: description &le; 2,000 characters, &le; 100 steps, ids match <code>^[a-z0-9][a-z0-9_-]{0,63}$</code>.</li>
+    <li>Project-specific settings go in that repo's <code>FACTORY.md</code>, not in the workflow.</li>
+    <li>One factory name per repo and initiative. Several per repo is fine.</li>
+    <li>Change the shared template only after an independent Opus review says "very confident".</li>
+    <li>To share your version, export it as JSON. Others import it the same way (setup step 3).</li>
+  </ul>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span class="brand">databricks</span> &nbsp;Two files: <code>workflows/partyfact-base.workflow.json</code>, <code>workflows/partyfact-parallel.workflow.json</code>. &nbsp;2026-12-14
+</div></footer>
+
+<script>
+document.querySelectorAll('.code').forEach(function(b){
+  var btn=document.createElement('button');
+  btn.className='copy';btn.type='button';btn.textContent='Copy';btn.setAttribute('aria-label','Copy code');
+  btn.addEventListener('click',function(){
+    var t=b.querySelector('pre').innerText;
+    var done=function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},1400)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,done)}
+    else{var r=document.createRange();r.selectNodeContents(b.querySelector('pre'));var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy')}catch(e){}s.removeAllRanges();done()}
+  });
+  b.appendChild(btn);
+});
+</script>
+</body>
+</html>
