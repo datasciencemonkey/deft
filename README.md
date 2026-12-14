@@ -23,6 +23,9 @@ The [getting-started guide](https://datasciencemonkey.github.io/deft/getting-sta
 
 ## FAQ
 
+**What is a VM?**
+Your own long-running dev VM in the cloud. Think of it as a workstation that stays up between sessions: your repos, CLI logins and Claude Code live there, and the factory's Director runs on it. It stops after 60 minutes idle (run `vm extend` on your Mac to keep it up), and an instance lasts at most 7 days. disposable VMs are the disposable, on-demand version.
+
 **Which template should I start with?**
 Base. Move to Parallel once you have several independent items queued.
 
