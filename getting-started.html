@@ -3,346 +3,947 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DEFT: Databricks Enterprise Factory Templates, getting started</title>
+<title>Getting started with DEFT: Databricks Enterprise Factory Templates</title>
+<meta name="description" content="Installs, setup, going parallel, cloning a template for your own factory, and the FAQ for the DEFT PartyFact workflow templates.">
+<meta name="theme-color" content="#071216">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF3621'/%3E%3Cpath d='M8 16h5c4 0 3-6 7-6h4M13 16c4 0 3 6 7 6h4' fill='none' stroke='%23160503' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --lava:#FF3621; --lava-d:#D42B19; --navy:#1B3139; --oat-l:#F9F7F4; --oat-m:#EEEDE9; --muted:#5A6F77; --line:#DAD6CE;
-  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --lava:#FF3621;--lava-d:#D42B19;--lava-s:#FF8A78;
+  --navy:#1B3139;--ink:#0E2026;--ink-2:#0A181D;--ink-3:#071216;
+  --oat-l:#F9F7F4;--oat-m:#EEEDE9;--line:#DAD6CE;--muted:#52666E;
+  --d-text:#EAF0F1;--d-muted:#A6B8BE;--d-line:rgba(255,255,255,.11);
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --wrap:1160px;--r:16px;--nav-h:64px;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--oat-l);color:var(--navy);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
-a{color:var(--lava-d)}
-code{font-family:var(--mono);font-size:.88em;background:var(--oat-m);padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-/* nav */
-nav{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff}
-nav .wrap{display:flex;align-items:center;gap:20px;height:56px}
-.brand{font-weight:700;color:var(--lava);font-size:18px;letter-spacing:-.01em;white-space:nowrap}
-.brand span{color:#fff;font-weight:500;margin-left:8px;font-size:14px;opacity:.85}
-.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
-.links::-webkit-scrollbar{display:none}
-.links a{color:#D9E0E2;text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px;white-space:nowrap}
-.links a:hover{background:rgba(255,255,255,.12);color:#fff}
-@media(max-width:640px){.brand span{display:none}}
-/* hero */
-.hero{background:var(--navy);color:#fff;padding:56px 0 64px}
-.hero h1{font-size:clamp(32px,6vw,52px);line-height:1.08;margin:0 0 16px;letter-spacing:-.025em;max-width:14em}
-.hero h1 em{font-style:normal;color:var(--lava)}
-.hero p{font-size:18px;max-width:40em;color:#D9E0E2;margin:0 0 12px}
-.pill{display:inline-block;border:1px solid var(--lava);color:#FFB4A9;border-radius:99px;padding:3px 12px;font-size:13px;margin-top:8px}
-/* sections */
-section{padding:48px 0 8px}
-h2{font-size:clamp(24px,4vw,32px);letter-spacing:-.02em;margin:0 0 6px}
-h2 .n{color:var(--lava);font-family:var(--mono);font-size:.7em;margin-right:8px}
-h3{font-size:18px;margin:28px 0 8px}
-.sub{color:var(--muted);margin:0 0 20px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:700px){.cards{grid-template-columns:1fr}}
-.card{background:var(--oat-m);border-radius:12px;padding:22px;border-top:4px solid var(--navy)}
-.card.p{border-top-color:var(--lava)}
-.card h3{margin:0 0 6px}
-.card p{margin:0;color:var(--navy)}
-.tablewrap{overflow-x:auto;border-radius:12px;background:var(--oat-m)}
-table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
-th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
-th{background:var(--navy);color:#fff;font-weight:500;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
-tr:last-child td{border-bottom:0}
-td:first-child{font-weight:700;width:22%}
-td .code{margin:6px 0}
-.callout{border-left:4px solid var(--lava);background:#fff;border-radius:0 10px 10px 0;padding:14px 18px;margin:20px 0;box-shadow:0 1px 0 var(--line)}
-.callout b{color:var(--lava-d)}
-/* code */
-.code{position:relative;background:var(--navy);color:#EDF1F2;border-radius:10px;margin:8px 0}
-.code pre{margin:0;padding:12px 70px 12px 14px;overflow-x:auto;font-family:var(--mono);font-size:13.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
-.copy{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:6px;font:500 12px var(--sans);padding:4px 9px;cursor:pointer}
-.copy:hover{background:var(--lava);border-color:var(--lava)}
-.copy:focus-visible,.links a:focus-visible{outline:2px solid var(--lava);outline-offset:2px}
-/* steps */
-ol.steps{list-style:none;counter-reset:s;margin:0;padding:0}
-ol.steps>li{counter-increment:s;position:relative;padding:0 0 22px 52px}
-ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--lava);color:#fff;font-weight:700;display:grid;place-items:center}
-ol.steps>li::after{content:"";position:absolute;left:16px;top:40px;bottom:6px;width:2px;background:var(--line)}
-ol.steps>li:last-child::after{display:none}
-ol.steps h3{margin:3px 0 6px}
-ul.tight{margin:6px 0;padding-left:20px}
-ul.tight li{margin:3px 0}
-ul.check{list-style:none;padding:0;margin:0}
-ul.check li{position:relative;padding:8px 0 8px 32px;border-bottom:1px solid var(--line)}
-ul.check li::before{content:"";position:absolute;left:2px;top:12px;width:16px;height:16px;border:2px solid var(--lava);border-radius:4px}
-/* figures */
-figure{margin:20px 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
-figure svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
-figcaption{font-weight:700;margin:0 0 10px}
-svg text{font-family:var(--sans)}
-footer{margin-top:56px;background:var(--navy);color:#D9E0E2;padding:28px 0;font-size:14px}
-footer code{background:rgba(255,255,255,.12);color:#fff}
-footer .brand{display:inline}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 20px);-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--oat-l);color:var(--navy);font-family:var(--sans);font-size:17px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--lava-d);text-underline-offset:3px}
+b,strong{font-weight:600}
+:focus-visible{outline:2px solid var(--lava);outline-offset:3px;border-radius:6px}
+.dark :focus-visible,.nav :focus-visible,footer :focus-visible{outline-color:#FF8A78}
+code{font-family:var(--mono);font-size:.86em;background:rgba(27,49,57,.08);padding:.12em .4em;border-radius:5px;overflow-wrap:anywhere}
+.dark code,footer code{background:rgba(255,255,255,.1);color:#fff}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:#fff;color:var(--navy);padding:10px 14px;border-radius:8px}
+.skip:focus{top:12px}
 
-td .code pre{white-space:pre-wrap;overflow-wrap:anywhere}
-table{min-width:0;table-layout:auto}
-@media(max-width:700px){
- thead{display:none}
- table,tbody,tr,td{display:block;width:100%}
- tr{padding:10px 0;border-bottom:1px solid var(--line)}
- td{border:0;padding:6px 14px}
- td:first-child{width:100%;font-size:17px}
- td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:2px}
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--nav-h);color:#fff;background:rgba(7,18,22,.55);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+.nav.scrolled,.nav.open{background:rgba(7,18,22,.86);border-bottom-color:var(--d-line)}
+.nav .wrap{display:flex;align-items:center;gap:14px;height:100%}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--lava);white-space:nowrap}
+.brand span{font:500 12px var(--mono);letter-spacing:.14em;color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:6px;padding:3px 7px;transform:translateY(-2px)}
+.nav-links{display:flex;gap:2px;margin-left:auto;min-width:0}
+.nav-links a{color:var(--d-muted);text-decoration:none;font-size:14.5px;font-weight:500;padding:8px 12px;border-radius:8px;white-space:nowrap;transition:color .2s,background .2s}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.22);white-space:nowrap;transition:border-color .2s,background .2s}
+.nav-cta:hover{border-color:var(--lava);background:rgba(255,54,33,.14)}
+.nav-cta svg{width:16px;height:16px}
+.nav-toggle{display:none;width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;cursor:pointer;place-items:center;padding:0}
+.nav-toggle i{display:block;width:16px;height:2px;background:currentColor;border-radius:2px;box-shadow:0 5px 0 currentColor,0 -5px 0 currentColor}
+@media(max-width:920px){
+  .nav-links{overflow-x:auto;scrollbar-width:none}
+  .nav-links::-webkit-scrollbar{display:none}
+  .js .nav-toggle{display:inline-grid}
+  .js .nav-links{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;gap:0;margin:0;padding:8px 16px 16px;background:#071216;border-bottom:1px solid var(--d-line)}
+  .js .nav.open .nav-links{display:flex}
+  .js .nav-links a{font-size:17px;padding:13px 8px;border-bottom:1px solid rgba(255,255,255,.06);border-radius:0}
+  .js .nav-cta{margin-left:auto}
 }
+@media(max-width:420px){.nav-cta span{display:none}.nav-cta{padding:0;width:40px;height:40px;justify-content:center}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 16px var(--sans);text-decoration:none;padding:14px 24px;border-radius:99px;border:1px solid transparent;cursor:pointer;will-change:transform;transition:box-shadow .25s,background .25s,border-color .25s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-lava{background:linear-gradient(180deg,#FF5B48,#FF3621 70%);color:#160503;box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 10px 40px -8px rgba(255,54,33,.7)}
+.btn-lava:hover{background:linear-gradient(180deg,#FF6E5C,#FF3F2B 70%);box-shadow:0 0 0 1px rgba(255,255,255,.2) inset,0 14px 54px -6px rgba(255,54,33,.9)}
+.btn-lava .arr{transition:transform .25s}
+.btn-lava:hover .arr{transform:translateX(4px)}
+.btn-ghost{color:#fff;border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.04)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.09)}
+
+/* ---------- sections ---------- */
+section{position:relative;padding:128px 0 168px}
+.lift{border-radius:40px 40px 0 0;margin-top:-40px}
+.dark.lift{box-shadow:0 -1px 0 rgba(255,255,255,.1)}
+section>.wrap{position:relative;z-index:1}
+.light{background:var(--oat-l)}
+.oat{background:var(--oat-m)}
+.dark{background:var(--ink-2);color:var(--d-text)}
+.dark.deep{background:var(--ink-3)}
+.dark.deep::before{background-image:radial-gradient(rgba(255,255,255,.11) 1px,transparent 1.6px);background-size:26px 26px}
+.dark.lift::before,.dark.lift::after{border-radius:inherit}
+.dark p a,.dark li a{color:var(--lava-s)}
+.dark::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 20%,transparent 75%)}
+.dark::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 12.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lava-d);margin-bottom:18px}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+.dark .eyebrow{color:var(--lava-s)}
+.num{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:7px;background:var(--lava);color:#160503;font:500 14px var(--mono);letter-spacing:0}
+h2{font-size:clamp(34px,5vw,60px);line-height:1.08;letter-spacing:-.03em;font-weight:600;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;letter-spacing:-.015em;font-weight:600}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--muted);max-width:44em;margin-top:18px}
+.dark .lede{color:var(--d-muted)}
+.head{margin-bottom:56px;max-width:820px}
+.glass{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid var(--d-line);border-radius:var(--r);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),rgba(255,54,33,.16),transparent 70%)}
+.glass:hover::before{opacity:1}
+.paper{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 0 rgba(27,49,57,.04),0 18px 40px -28px rgba(27,49,57,.28)}
+.badge{display:inline-flex;align-items:center;gap:7px;font:500 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted);background:var(--oat-l);white-space:nowrap}
+.badge.hot{border-color:rgba(212,43,25,.4);color:var(--lava-d);background:#FFF1EE}
+.dark .badge{border-color:var(--d-line);color:var(--d-muted);background:rgba(255,255,255,.04)}
+.dark .badge.hot,.fcard.par .badge.hot{border-color:rgba(255,54,33,.5);color:var(--lava-s);background:rgba(255,54,33,.1)}
+.badge.dot::before{content:"";width:6px;height:6px;border-radius:50%;border:1.5px dashed currentColor}
+
+/* ---------- hero (home) ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;padding:calc(var(--nav-h) + 40px) 0 64px;min-height:min(calc(100svh + 40px),1020px);display:flex;flex-direction:column;background:radial-gradient(900px 420px at 50% 72%,rgba(255,54,33,.16),transparent 70%),linear-gradient(180deg,#050E11 0%,var(--ink-3) 40%,var(--ink-2) 100%)}
+.hero.dark::before{-webkit-mask-image:radial-gradient(ellipse 75% 60% at 50% 30%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 75% 60% at 50% 30%,#000 10%,transparent 75%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity 1.4s ease}
+.gl-on #gl{opacity:1}
+.hero .wrap{position:relative;z-index:2;display:flex;flex-direction:column;flex:1}
+.hero-copy{text-align:center;display:flex;flex-direction:column;align-items:center}
+.chip-top{display:inline-flex;align-items:center;gap:10px;font:500 12.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--d-muted);border:1px solid var(--d-line);background:rgba(255,255,255,.04);border-radius:99px;padding:7px 14px 7px 10px;margin-bottom:22px}
+.chip-top b{color:#160503;background:var(--lava);border-radius:99px;padding:2px 9px;font-weight:500;letter-spacing:.08em}
+.hero h1{font-size:clamp(40px,6.2vw,76px);line-height:1.03;letter-spacing:-.03em;font-weight:600;max-width:13.5em;text-wrap:balance}
+.hero h1 em,.phead h1 em{font-style:normal;color:var(--lava);background:linear-gradient(95deg,#FF3621 10%,#FF7A66 60%,#FFB0A2 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 34px rgba(255,54,33,.5))}
+.ln{display:block;overflow:clip;overflow-clip-margin:.12em;padding-bottom:.06em}
+.ln>span{display:block}
+.anim .ln>span{animation:lineup 1.1s cubic-bezier(.16,1,.3,1) both}
+.anim .ln+.ln>span{animation-delay:.12s}
+@keyframes lineup{from{transform:translateY(112%)}to{transform:none}}
+.hero-sub{font-size:clamp(17px,1.55vw,20.5px);line-height:1.5;color:var(--d-muted);max-width:39em;margin-top:20px;text-wrap:pretty}
+.hero-sub b{color:#fff;font-weight:500}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:28px}
+.hero-art{position:relative;width:100%;aspect-ratio:10/3;max-height:250px;min-height:150px;margin:10px auto 10px;flex:1 1 auto;display:grid;place-items:center}
+.hero-art svg{display:block;width:100%;height:100%;transition:opacity 1s ease}
+.gl-on .hero-art svg{opacity:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:auto}
+.stat{padding:16px 22px;border-left:1px solid var(--d-line)}
+.stat:first-child{border-left:0}
+.stat strong{display:block;font-size:32px;line-height:1;letter-spacing:-.04em;font-weight:600;font-variant-numeric:tabular-nums}
+.stat strong small{font:500 15px var(--mono);color:var(--lava-s);letter-spacing:0;margin-right:6px}
+.stat span{display:block;font-size:14px;color:var(--d-muted);margin-top:6px;line-height:1.35}
+@media(max-width:760px){
+  .hero{padding-top:calc(var(--nav-h) + 36px)}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{padding:14px 16px}
+  .stat:nth-child(3){border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--d-line)}
+  .stat strong{font-size:28px}
+  .cta-row .btn{flex:1 1 100%}
+}
+.anim [data-hero]{opacity:0;animation:rise .95s cubic-bezier(.2,.7,.2,1) forwards}
+.anim [data-hero="2"]{animation-delay:.09s}.anim [data-hero="3"]{animation-delay:.18s}.anim [data-hero="4"]{animation-delay:.27s}.anim [data-hero="5"]{animation-delay:.4s}.anim [data-hero="6"]{animation-delay:.55s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+/* ---------- page header (guide) ---------- */
+.phead{position:relative;overflow:hidden;padding:calc(var(--nav-h) + 72px) 0 112px;background:radial-gradient(700px 320px at 85% 0%,rgba(255,54,33,.2),transparent 70%),linear-gradient(180deg,#050E11,var(--ink-2))}
+.phead h1{font-size:clamp(38px,5.6vw,68px);line-height:1.04;letter-spacing:-.035em;font-weight:600;color:#fff}
+
+.phead .lede{max-width:38em}
+.jump{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:44px}
+.jump a{display:flex;flex-direction:column;gap:10px;padding:16px 18px;text-decoration:none;color:#fff;font-weight:500;font-size:16px;line-height:1.25;transition:border-color .25s,transform .25s}
+.jump a:hover{border-color:rgba(255,54,33,.6);transform:translateY(-2px)}
+.jump a small{font:500 12px var(--mono);letter-spacing:.1em;color:var(--lava-s)}
+@media(max-width:860px){.jump{grid-template-columns:1fr 1fr}.jump a:last-child{grid-column:1/-1}}
+
+/* ---------- flow dots ---------- */
+.fdot{offset-rotate:0deg;animation:fd var(--t,4s) linear var(--dl,0s) infinite}
+@keyframes fd{0%{offset-distance:0%;opacity:0}8%{opacity:1}92%{opacity:1}100%{offset-distance:100%;opacity:0}}
+@supports not (offset-path:path('M0 0H1')){.fdot{display:none}}
+.static .fdot{display:none}
+@media(prefers-reduced-motion:reduce){.fdot{display:none}}
+
+/* ---------- bento ---------- */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-template-areas:"a a b b" "a a c d" "e e f f";gap:16px}
+.b{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:216px;padding:28px;border-radius:22px;background:#fff;border:1px solid var(--line);transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
+.b:hover{transform:translateY(-4px);border-color:rgba(212,43,25,.45);box-shadow:0 30px 60px -36px rgba(212,43,25,.5)}
+.b h3{font-size:22px;letter-spacing:-.02em}
+.b p{margin-top:8px;font-size:16px;color:var(--muted);max-width:30em}
+.b .tag{position:absolute;left:28px;top:26px;font:500 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lava-d);display:inline-flex;align-items:center;gap:8px}
+.b .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lava);box-shadow:0 0 0 4px rgba(255,54,33,.16)}
+.b-a{grid-area:a;background:radial-gradient(520px 300px at 85% 0%,rgba(255,54,33,.24),transparent 70%),var(--ink);border-color:var(--ink);color:#fff;justify-content:space-between;padding-top:64px}
+.b-a h3{font-size:clamp(26px,2.6vw,34px);line-height:1.1;letter-spacing:-.03em}
+.b-a p{color:var(--d-muted);font-size:17px}
+.b-a .tag{color:var(--lava-s)}
+.b-a svg{display:block;width:100%;height:auto;margin-top:28px}
+.b-d{padding-top:100px}
+.b-b{grid-area:b}.b-c{grid-area:c}.b-e{grid-area:e;background:var(--oat-m)}.b-f{grid-area:f}
+.b-d{grid-area:d;background:linear-gradient(160deg,#FF6A55,#FF3621 55%);border-color:#FF3621;color:#160503}
+.b-d p{color:#2A0A06}
+.b-d .zero{position:absolute;left:28px;top:22px;display:flex;align-items:baseline;gap:10px;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#2A0A06}
+.b-d .zero b{font:600 64px/1 var(--sans);letter-spacing:-.04em;color:#160503}
+@media(max-width:1000px){.bento{grid-template-columns:1fr 1fr;grid-template-areas:"a a" "b b" "c d" "e f"}}
+@media(max-width:600px){.bento{grid-template-columns:1fr;grid-template-areas:"a" "b" "c" "d" "e" "f"}.b{min-height:0;padding:64px 22px 24px}.b .tag{left:22px}.b-d{padding-top:104px}.b-d .zero{left:22px}}
+
+/* ---------- value ---------- */
+.flowline{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font:500 14px var(--mono);letter-spacing:.04em;margin-bottom:40px;color:var(--muted)}
+.flowline b{font-weight:500;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--navy)}
+.flowline b.out{background:var(--navy);color:#fff;border-color:var(--navy)}
+.flowline i{flex:1 1 60px;min-width:40px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--line),var(--lava))}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.vcard{padding:26px 26px 28px;transition:transform .3s,box-shadow .3s,border-color .3s}
+.vcard:hover{transform:translateY(-4px);border-color:rgba(212,43,25,.45);box-shadow:0 1px 0 rgba(27,49,57,.04),0 26px 50px -28px rgba(212,43,25,.45)}
+.vcard .ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:#FFF1EE;color:var(--lava-d);margin-bottom:20px}
+.vcard .ico svg{width:21px;height:21px}
+.vcard p{color:var(--muted);margin-top:8px;font-size:16px}
+@media(max-width:700px){.flowline{gap:8px;margin-bottom:28px}.flowline i{flex:0 0 14px;min-width:14px}.flowline b{padding:6px 10px;font-size:13px}.chip-top{font-size:11px;letter-spacing:.06em}}
+@media(max-width:940px){.vgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.vgrid{grid-template-columns:1fr}}
+
+/* ---------- factories ---------- */
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.fcard{padding:32px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.fcard.par{background:var(--ink-2);color:var(--d-text);border-color:rgba(255,54,33,.45);box-shadow:0 30px 70px -40px rgba(255,54,33,.7)}
+.fcard.par::after{content:"";position:absolute;right:-120px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(255,54,33,.3),transparent 65%);pointer-events:none}
+.fcard>*{position:relative;z-index:1}
+.fcard .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.fcard h3{font-size:30px;letter-spacing:-.03em}
+.fcard .pitch{margin-top:10px;font-size:18px;color:var(--muted)}
+.fcard.par .pitch{color:var(--d-muted)}
+.glyph{display:block;width:100%;height:92px;margin:26px 0 22px}
+.spec{border-top:1px solid var(--line);margin-top:auto}
+.fcard.par .spec{border-top-color:var(--d-line)}
+.spec div{display:grid;grid-template-columns:132px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.fcard.par .spec div{border-bottom-color:var(--d-line)}
+.spec div:last-child{border-bottom:0;padding-bottom:0}
+.spec dt{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.fcard.par .spec dt{color:var(--d-muted)}
+.spec dd{margin:0}
+.fcard.par code{background:rgba(255,255,255,.1);color:#fff}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr}.fcard{padding:24px}.spec div{grid-template-columns:1fr;gap:2px}}
+
+/* ---------- how it works ---------- */
+.how{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:stretch}
+.panel{padding:28px;display:flex;flex-direction:column}
+.panel>h3{display:flex;align-items:center;gap:10px;font:500 12.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--d-muted);margin-bottom:22px}
+.arch svg{display:block;width:100%;max-width:480px;height:auto;margin:auto}
+.arch text{font-family:var(--sans)}
+.pipe{display:grid;gap:8px}
+.pipe li{display:flex;align-items:center;gap:14px;padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);font-weight:500;font-size:16px;line-height:1.3}
+.pipe li>span{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:500 14px var(--mono);background:rgba(255,255,255,.09);color:#fff}
+.pipe li.opt{border-style:dashed;color:var(--d-muted)}
+.loop{position:relative;margin:10px 0;padding:14px 46px 14px 14px;border-radius:16px;border:1.5px dashed rgba(255,54,33,.7);background:rgba(255,54,33,.07)}
+.loop-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:12px}
+.loop-h b{font:500 12.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lava-s)}
+.loop-h span{font-size:14.5px;color:var(--d-muted)}
+.loop .pipe li{background:rgba(255,54,33,.16);border-color:rgba(255,54,33,.42)}
+.loop .pipe li>span{background:var(--lava);color:#160503}
+.loop-arrow{position:absolute;right:14px;top:60px;bottom:36px;width:20px;border:2px solid var(--lava);border-left:0;border-radius:0 12px 12px 0}
+.loop-arrow::after{content:"";position:absolute;left:-7px;top:-7px;border:6px solid transparent;border-right:8px solid var(--lava);border-left:0}
+@media(max-width:940px){.how{grid-template-columns:1fr}.panel{padding:20px}}
+
+/* ---------- parallel showpiece ---------- */
+.par-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;margin-bottom:40px}
+.par-head h2{max-width:13em}
+.formula{padding:20px 24px;min-width:0}
+.formula code{display:block;background:none;padding:0;font-size:clamp(15px,1.5vw,19px);color:#fff;white-space:nowrap}
+.formula .res{display:flex;align-items:baseline;gap:12px;margin-top:12px;color:var(--d-muted);font-size:15px}
+.formula .res strong{font:500 46px/1 var(--mono);color:var(--lava);letter-spacing:-.04em;font-variant-numeric:tabular-nums;text-shadow:0 0 40px rgba(255,54,33,.6)}
+.say{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:15px;color:var(--d-muted)}
+.say code{background:rgba(255,54,33,.16);color:#FFD2CA;border:1px solid rgba(255,54,33,.4)}
+.fanout{display:grid;grid-template-columns:200px 60px minmax(0,1fr) 60px 212px;align-items:stretch}
+.fo-node{align-self:center;padding:18px;text-align:left}
+.fo-node b{display:block;font-size:17px;line-height:1.25;letter-spacing:-.01em;font-weight:600}
+.fo-node span{display:block;font-size:14px;color:var(--d-muted);margin-top:6px;line-height:1.4}
+.fo-dir{border-color:rgba(255,54,33,.55);box-shadow:0 0 60px -14px rgba(255,54,33,.7)}
+.fo-merge hr{border:0;border-top:1px solid var(--d-line);margin:14px 0}
+.fo-svg{width:100%;height:100%;display:block;overflow:visible}
+.fo-svg path{fill:none;stroke:var(--lava);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.fo-svg path.flow{stroke:#FFD2CA;stroke-width:2.5;stroke-dasharray:2 16;animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+.lanes{display:grid;grid-template-rows:repeat(4,1fr)}
+.lane{padding:6px 0;display:flex}
+.lane-in{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:12px 16px 14px;border-radius:14px;border:1px solid rgba(255,54,33,.38);background:linear-gradient(90deg,#2A1716,#131518);overflow:hidden}
+.lane-in>b{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lava-s)}
+.chips{display:flex;flex-wrap:wrap;gap:6px 0;align-items:center}
+.chip{display:inline-flex;align-items:center;font-size:13px;font-weight:500;line-height:1;padding:6px 8px;border-radius:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);white-space:nowrap}
+.chip.pr{background:var(--lava);border-color:var(--lava);color:#160503}
+.chips i{width:12px;height:1px;background:rgba(255,255,255,.35);flex:none}
+.lane-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.06)}
+.lane-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--lava),#FF9A8A);transform-origin:left}
+@media(max-width:1020px){
+  .par-head{grid-template-columns:1fr;align-items:start}
+  .formula code{white-space:normal}
+  .fanout{grid-template-columns:1fr}
+  .fo-svg{display:none}
+  .lanes{margin:0 0 0 22px;padding:10px 0 10px 0;border-left:2px solid var(--lava);grid-template-rows:none}
+  .lane{position:relative;padding:6px 0 6px 18px}
+  .lane::before{content:"";position:absolute;left:0;top:50%;width:18px;height:2px;background:var(--lava)}
+  .fo-node{align-self:stretch}
+}
+
+/* ---------- roadmap ---------- */
+.road{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.rcard{padding:28px;display:flex;flex-direction:column;gap:12px}
+.rcard .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.rcard .idx{font:500 13px var(--mono);color:var(--muted);letter-spacing:.1em}
+.rcard p{color:var(--muted)}
+.rcard.lead{grid-column:1/-1;padding:36px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;border-color:rgba(212,43,25,.35);border-style:dashed;border-width:1.5px}
+.rcard.lead h3{font-size:clamp(26px,3vw,36px);letter-spacing:-.03em;line-height:1.08}
+.rcard.lead .col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.rcard.lead .col+.col{justify-content:center}
+.tn{display:grid;gap:10px}
+.tn div{padding:14px 16px;border-radius:12px;background:var(--oat-l);border:1px solid var(--line);font-size:16px}
+.tn div.next{background:#FFF1EE;border-color:rgba(212,43,25,.3)}
+.tn small{display:block;font:500 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.tn .next small{color:var(--lava-d)}
+.needs-h{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.needs li{position:relative;padding:11px 0 11px 28px;border-top:1px solid var(--line);font-size:16px}
+.needs li::before{content:"";position:absolute;left:2px;top:17px;width:14px;height:14px;border-radius:4px;border:1.5px dashed var(--lava-d)}
+@media(max-width:860px){.road{grid-template-columns:1fr}.rcard.lead{grid-template-columns:1fr;padding:24px;gap:24px}.rcard{padding:24px}}
+
+/* ---------- CTA band ---------- */
+.band{text-align:center;padding:140px 0 130px;background:radial-gradient(700px 340px at 50% 100%,rgba(255,54,33,.34),transparent 70%),var(--ink-3)}
+.band h2{margin:0 auto;max-width:14em}
+.band .lede{margin-left:auto;margin-right:auto}
+
+/* ---------- code ---------- */
+.code{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;background:#0B1B20;color:#EAF0F1;border:1px solid rgba(255,255,255,.09);border-radius:12px;margin:10px 0}
+.code pre{margin:0;padding:13px 16px;font-family:var(--mono);font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.code.say-b{border-left:3px solid var(--lava)}
+.copy{margin:8px 8px 8px 0;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;font:500 12.5px var(--sans);padding:6px 11px;cursor:pointer;transition:background .2s,border-color .2s}
+.copy:hover{background:var(--lava);border-color:var(--lava);color:#160503}
+.copy.ok{background:#fff;color:var(--navy);border-color:#fff}
+
+/* ---------- guide layout ---------- */
+.split{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;align-items:start}
+.split>.head{position:sticky;top:calc(var(--nav-h) + 32px);margin:0}
+.split h2{font-size:clamp(32px,3.6vw,46px)}
+.split .lede{font-size:17px}
+@media(max-width:940px){.split{grid-template-columns:1fr;gap:32px}.split>.head{position:static}}
+.igrid{display:grid;gap:16px}
+.icard{padding:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px}
+.icard>h3{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}
+.icard .lab{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.icard p{font-size:16px}
+.icard .col{min-width:0}
+.skills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.skills li{font:400 13px var(--mono);padding:4px 9px;border-radius:7px;background:var(--oat-m);border:1px solid var(--line);overflow-wrap:anywhere}
+.ogrid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:16px}
+.ocard{padding:22px;min-width:0}
+.ocard h3{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:18px;margin-bottom:10px}
+.ocard p{font-size:15.5px;color:var(--muted)}
+@media(max-width:1020px){.ogrid{grid-template-columns:1fr}}
+@media(max-width:700px){.icard{grid-template-columns:1fr;padding:20px}.icard .col+.col{margin-top:10px}}
+.callout{margin-top:20px;padding:18px 22px;border-radius:14px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--lava);font-size:16.5px}
+.callout b{color:var(--lava-d)}
+.steps{counter-reset:s}
+.steps>li{counter-increment:s;position:relative;padding:0 0 40px 68px}
+.steps>li:last-child{padding-bottom:0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:-4px;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--navy);color:#fff;font:500 18px var(--mono);z-index:1}
+.steps>li::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:linear-gradient(var(--line),var(--line))}
+.steps>li:last-child::after{display:none}
+.steps h3{font-size:23px;margin-bottom:10px}
+.steps p{margin:8px 0}
+.steps ul.dots{margin:8px 0}
+ul.dots li{position:relative;padding:4px 0 4px 20px}
+ul.dots li::before{content:"";position:absolute;left:3px;top:15px;width:6px;height:6px;border-radius:50%;background:var(--lava)}
+@media(max-width:600px){.steps>li{padding-left:0;padding-top:58px}.steps>li::after{display:none}.steps>li::before{top:0}}
+.check{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check li{position:relative;padding:18px 20px 18px 54px;font-size:16.5px}
+.check li::before{content:"";position:absolute;left:18px;top:20px;width:22px;height:22px;border-radius:7px;background:var(--lava) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.4 3.4L16 8' fill='none' stroke='%23160503' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.check.one{grid-template-columns:1fr}
+.check.warn li::before{background:transparent;border:1.5px dashed var(--lava-s)}
+@media(max-width:760px){.check{grid-template-columns:1fr}}
+.gp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.gp .panel p{margin:12px 0;color:var(--d-muted)}
+.gp .panel p b{color:#fff}
+.gp .big{display:flex;align-items:baseline;gap:14px;margin-top:18px;padding-top:18px;border-top:1px solid var(--d-line);color:var(--d-muted)}
+.gp .big strong{font:500 56px/1 var(--mono);color:var(--lava);letter-spacing:-.04em}
+@media(max-width:940px){.gp{grid-template-columns:1fr}}
+
+/* ---------- faq ---------- */
+.faq{border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item h3{font-size:inherit}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;padding:22px 4px;background:none;border:0;cursor:pointer;text-align:left;font:600 19px/1.3 var(--sans);letter-spacing:-.015em;color:var(--navy)}
+.faq-q:hover{color:var(--lava-d)}
+.faq-q i{flex:none;position:relative;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff;transition:transform .3s,background .3s,border-color .3s}
+.faq-q i::before,.faq-q i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+.faq-q i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s}
+.faq-a{display:grid;grid-template-rows:1fr}
+.faq-a>div{overflow:hidden;min-height:0}
+.faq-a .in{padding:0 48px 24px 4px;color:#33484F;max-width:46em}
+.faq-a .in>*+*{margin-top:8px}
+.js .faq-q i{display:block}
+.faq-q i{display:none}
+.js .faq-a{transition:grid-template-rows .35s ease,visibility 0s}
+.js .faq-item:not(.open) .faq-a{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s ease,visibility 0s .35s}
+.js .faq-item.open .faq-q i{background:var(--lava);border-color:var(--lava);color:#160503}
+.js .faq-item.open .faq-q i::after{transform:translate(-50%,-50%) rotate(0)}
+
+/* ---------- footer ---------- */
+footer{position:relative;background:#050E11;color:var(--d-muted);padding:48px 0 40px;font-size:15px;border-top:1px solid var(--d-line)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:start}
+footer p{margin-top:10px;max-width:38em}
+footer a{color:#fff}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+footer .fine{grid-column:1/-1;max-width:none;display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:22px;border-top:1px solid var(--d-line);font:400 13px var(--mono);letter-spacing:.04em}
+@media(max-width:700px){footer .wrap{grid-template-columns:1fr}section{padding:80px 0 112px}.lift{border-radius:28px 28px 0 0;margin-top:-28px}.head{margin-bottom:36px}.band{padding:96px 0 104px}}
+
+/* ---------- motion off ---------- */
+.static *,.static *::before,.static *::after{animation:none!important;transition:none!important}
+.static{scroll-behavior:auto}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<script>
+(function(){var d=document,r=d.documentElement,s=/[?&]static\b/.test(location.search)||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),D=window.__deft={stat:s};r.className='js '+(s?'static':'anim');if(s)return;var L=['gsap','ScrollTrigger','SplitText'],n=L.length;L.forEach(function(u){var e=d.createElement('script');e.src='https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/'+u+'.min.js';e.async=false;e.onload=e.onerror=function(){if(!--n){D.ready=1;if(D.go)D.go()}};d.head.appendChild(e)})})();
+</script>
 </head>
 <body>
-<nav aria-label="Sections"><div class="wrap">
-  <div class="brand">databricks<span>DEFT · Enterprise Factory Templates</span></div>
-  <div class="links">
-    <a href="#fit">Overview</a><a href="#installs">1 Installs</a><a href="#setup">2 Setup</a><a href="#parallel">3 Parallel</a><a href="#clone">4 Clone</a>
-  </div>
-</div></nav>
-
-<header class="hero"><div class="wrap">
-  <h1>Run AI software factories <em>on Databricks.</em></h1>
-  <p>Two Omnigent workflow templates for Claude Code on your Arca.</p>
-  <p>The Director plans, builds with strict TDD in isolated git worktrees, verifies in the real running app, and opens PRs.</p>
-  <span class="pill">It never auto-merges.</span>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="databricks DEFT, home">databricks<span>DEFT</span></a>
+  <nav class="nav-links" id="navlinks" aria-label="Sections">
+    <a href="index.html">Home</a><a href="#installs">1 Installs</a><a href="#setup">2 Setup</a><a href="#go-parallel">3 Go parallel</a><a href="#clone">4 Clone</a><a href="#faq">FAQ</a>
+  </nav>
+  <a class="nav-cta" href="https://github.com/datasciencemonkey/deft" aria-label="View on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+  <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><i></i></button>
 </div></header>
 
-<main class="wrap">
-
-<section id="fit">
-  <h2>Overview</h2>
-  <p class="sub">Two templates. Start with Base.</p>
-  <div class="cards">
-    <div class="card"><h3>PartyFact (Base)</h3><p>9 gated steps, one work item at a time. Use it to start.</p></div>
-    <div class="card p"><h3>PartyFact Parallel</h3><p>Identical steps, but steps 5&ndash;7 (build &rarr; learnings &rarr; PR) run for up to floor(vCPUs/2) independent items at once, each in its own worktree. <code>parallel: 1</code> (the default) behaves exactly like Base.</p></div>
+<main id="main">
+<section class="phead dark">
+  <div class="wrap">
+    <p class="eyebrow" data-hero="1">Getting started</p>
+    <h1 data-hero="2">Set up your <em>first factory.</em></h1>
+    <p class="lede" data-hero="3">Two Omnigent workflow templates for Claude Code on your Arca. The Director plans, builds with strict TDD in isolated git worktrees, verifies in the real running app, and opens PRs. It never auto-merges.</p>
+    <nav class="jump" aria-label="On this page" data-hero="4">
+      <a class="glass" href="#installs"><small>1</small>Mandatory installs</a>
+      <a class="glass" href="#setup"><small>2</small>Setup</a>
+      <a class="glass" href="#go-parallel"><small>3</small>Go parallel</a>
+      <a class="glass" href="#clone"><small>4</small>Clone for your own factory</a>
+      <a class="glass" href="#faq"><small>?</small>FAQ</a>
+    </nav>
   </div>
-
-  <figure>
-    <figcaption>How it fits together</figcaption>
-    <svg viewBox="0 0 520 470" role="img" aria-labelledby="t1">
-      <title id="t1">You connect through Omnigent to your Arca, where the Director runs Claude Code with Superpowers, uses git worktrees, and opens GitHub PRs you merge. The Director also uses the Databricks CLI and Genie One.</title>
-      <defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B3139"/></marker></defs>
-      <rect x="20" y="10" width="480" height="56" rx="10" fill="#EEEDE9" stroke="#1B3139" stroke-width="2"/>
-      <text x="260" y="44" text-anchor="middle" font-size="16" font-weight="700" fill="#1B3139">You (desktop or phone)</text>
-      <path d="M260 66V96" stroke="#1B3139" stroke-width="2.5" marker-end="url(#a1)"/>
-      <rect x="20" y="100" width="480" height="56" rx="10" fill="#1B3139"/>
-      <text x="260" y="134" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Omnigent (isaac.databricks.com)</text>
-      <path d="M260 156V186" stroke="#1B3139" stroke-width="2.5" marker-end="url(#a1)"/>
-      <rect x="20" y="190" width="350" height="270" rx="12" fill="#F9F7F4" stroke="#FF3621" stroke-width="2.5"/>
-      <text x="36" y="216" font-size="15" font-weight="700" fill="#D42B19">Your Arca (Omnigent host)</text>
-      <rect x="36" y="232" width="318" height="76" rx="10" fill="#FF3621"/>
-      <text x="195" y="262" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Director</text>
-      <text x="195" y="284" text-anchor="middle" font-size="13" fill="#fff">a Claude Code session with Superpowers</text>
-      <path d="M195 308V352" stroke="#1B3139" stroke-width="2.5" marker-end="url(#a1)"/>
-      <rect x="36" y="356" width="130" height="86" rx="10" fill="#EEEDE9" stroke="#1B3139" stroke-width="2"/>
-      <text x="101" y="404" text-anchor="middle" font-size="15" font-weight="700" fill="#1B3139">git worktrees</text>
-      <path d="M166 399H224" stroke="#1B3139" stroke-width="2.5" marker-end="url(#a1)"/>
-      <rect x="228" y="356" width="126" height="86" rx="10" fill="#1B3139"/>
-      <text x="291" y="392" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">GitHub PRs</text>
-      <text x="291" y="414" text-anchor="middle" font-size="13" fill="#fff">(you merge)</text>
-      <path d="M354 270H396" stroke="#1B3139" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#a1)"/>
-      <text x="377" y="262" text-anchor="middle" font-size="11" fill="#5A6F77" dy="-14">uses</text>
-      <rect x="400" y="222" width="100" height="96" rx="10" fill="#EEEDE9" stroke="#1B3139" stroke-width="2"/>
-      <text x="450" y="254" text-anchor="middle" font-size="14" font-weight="700" fill="#1B3139">Databricks</text>
-      <text x="450" y="274" text-anchor="middle" font-size="14" font-weight="700" fill="#1B3139">CLI +</text>
-      <text x="450" y="294" text-anchor="middle" font-size="14" font-weight="700" fill="#1B3139">Genie One</text>
-    </svg>
-  </figure>
-
-  <figure>
-    <figcaption>PartyFact (Base): 9 steps</figcaption>
-    <svg viewBox="0 0 520 540" role="img" aria-labelledby="t2">
-      <title id="t2">Nine gated steps in order. Steps 5 to 7, build, learnings, and final review plus PR, form an inner loop that repeats per work item.</title>
-      <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B3139"/></marker>
-      <marker id="a2r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FF3621"/></marker></defs>
-      <rect x="6" y="238" width="340" height="170" rx="12" fill="#FFE9E6" stroke="#FF3621" stroke-width="2" stroke-dasharray="6 4"/>
-      <g font-size="15" font-weight="500">
-        <rect x="20" y="10" width="310" height="44" rx="8" fill="#1B3139"/><text x="36" y="38" fill="#fff">1  Preflight + init</text>
-        <rect x="20" y="64" width="310" height="44" rx="8" fill="#1B3139"/><text x="36" y="92" fill="#fff">2  Interview + Opus READY gate</text>
-        <rect x="20" y="118" width="310" height="44" rx="8" fill="#1B3139"/><text x="36" y="146" fill="#fff">3  Harness + queue work items</text>
-        <rect x="20" y="172" width="310" height="44" rx="8" fill="#1B3139"/><text x="36" y="200" fill="#fff">4  Design spec + TDD plan</text>
-        <rect x="20" y="248" width="310" height="44" rx="8" fill="#FF3621"/><text x="36" y="276" fill="#fff">5  Build: TDD in worktree + CUJ</text>
-        <rect x="20" y="302" width="310" height="44" rx="8" fill="#FF3621"/><text x="36" y="330" fill="#fff">6  Capture learnings</text>
-        <rect x="20" y="356" width="310" height="44" rx="8" fill="#FF3621"/><text x="36" y="384" fill="#fff">7  Final review + open PR</text>
-        <rect x="20" y="426" width="310" height="44" rx="8" fill="#EEEDE9" stroke="#1B3139" stroke-width="2"/><text x="36" y="454" fill="#1B3139">8  Expert panel (optional)</text>
-        <rect x="20" y="480" width="310" height="44" rx="8" fill="#1B3139"/><text x="36" y="508" fill="#fff">9  Report results</text>
-      </g>
-      <g stroke="#1B3139" stroke-width="2.5" marker-end="url(#a2)">
-        <path d="M175 54V62"/><path d="M175 108V116"/><path d="M175 162V170"/><path d="M175 216V246"/>
-        <path d="M175 292V300"/><path d="M175 346V354"/><path d="M175 400V424"/><path d="M175 470V478"/>
-      </g>
-      <path d="M346 380H380V272H350" fill="none" stroke="#FF3621" stroke-width="3" marker-end="url(#a2r)"/>
-      <text x="364" y="248" font-size="15" font-weight="700" fill="#D42B19">Inner loop</text>
-      <text x="364" y="266" font-size="0"> </text>
-      <text x="392" y="300" font-size="13" fill="#1B3139">steps 5&#8211;7</text>
-      <text x="392" y="320" font-size="13" fill="#1B3139">repeat per</text>
-      <text x="392" y="340" font-size="13" fill="#1B3139">work item</text>
-    </svg>
-  </figure>
-
-  <figure>
-    <figcaption>PartyFact Parallel: same steps, the inner loop runs N at once</figcaption>
-    <svg viewBox="0 0 520 640" role="img" aria-labelledby="t3">
-      <title id="t3">The Director runs steps 1 to 4, then fans out to N worker lanes. Each lane has its own worktree and branch, SDD plus TDD, learnings, final review, PR, and CI. Lanes merge back to the Director, the only writer of state, which refills free slots, then runs steps 8 and 9. N equals min of parallel and floor of vCPUs over 2.</title>
-      <defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1B3139"/></marker></defs>
-      <rect x="20" y="10" width="480" height="60" rx="10" fill="#1B3139"/>
-      <text x="260" y="38" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Director: steps 1&#8211;4</text>
-      <text x="260" y="58" text-anchor="middle" font-size="13" fill="#D9E0E2">preflight, interview, harness, plan</text>
-      <path d="M40 70V90" stroke="#1B3139" stroke-width="2.5"/>
-      <path d="M40 90V400" stroke="#FF3621" stroke-width="3"/>
-      <g stroke="#FF3621" stroke-width="3" marker-end="url(#a3)">
-        <path d="M40 140H72"/><path d="M40 250H72"/><path d="M40 360H72"/>
-      </g>
-      <g>
-        <rect x="76" y="94" width="424" height="92" rx="10" fill="#FFE9E6" stroke="#FF3621" stroke-width="2"/>
-        <text x="90" y="118" font-size="14" font-weight="700" fill="#D42B19">Worker lane 1</text>
-        <text x="90" y="142" font-size="13" fill="#1B3139">own worktree + branch &#8594; SDD + TDD &#8594;</text>
-        <text x="90" y="162" font-size="13" fill="#1B3139">learnings &#8594; final review &#8594; PR &#8594; CI</text>
-        <rect x="76" y="204" width="424" height="92" rx="10" fill="#FFE9E6" stroke="#FF3621" stroke-width="2"/>
-        <text x="90" y="228" font-size="14" font-weight="700" fill="#D42B19">Worker lane 2</text>
-        <text x="90" y="252" font-size="13" fill="#1B3139">own worktree + branch &#8594; SDD + TDD &#8594;</text>
-        <text x="90" y="272" font-size="13" fill="#1B3139">learnings &#8594; final review &#8594; PR &#8594; CI</text>
-        <rect x="76" y="314" width="424" height="92" rx="10" fill="#FFE9E6" stroke="#FF3621" stroke-width="2"/>
-        <text x="90" y="338" font-size="14" font-weight="700" fill="#D42B19">Worker lane N</text>
-        <text x="90" y="362" font-size="13" fill="#1B3139">own worktree + branch &#8594; SDD + TDD &#8594;</text>
-        <text x="90" y="382" font-size="13" fill="#1B3139">learnings &#8594; final review &#8594; PR &#8594; CI</text>
-      </g>
-      <path d="M40 400V430" stroke="#FF3621" stroke-width="3" marker-end="url(#a3)"/>
-      <rect x="20" y="434" width="480" height="76" rx="10" fill="#1B3139"/>
-      <text x="260" y="464" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Director merges lanes back</text>
-      <text x="260" y="488" text-anchor="middle" font-size="13" fill="#D9E0E2">only writer of state; refills free slots</text>
-      <path d="M260 510V534" stroke="#1B3139" stroke-width="2.5" marker-end="url(#a3)"/>
-      <rect x="20" y="538" width="480" height="44" rx="10" fill="#EEEDE9" stroke="#1B3139" stroke-width="2"/>
-      <text x="260" y="566" text-anchor="middle" font-size="15" font-weight="700" fill="#1B3139">Steps 8&#8211;9: expert panel, report</text>
-      <text x="260" y="616" text-anchor="middle" font-size="14" font-weight="700" fill="#D42B19">N = min(parallel, floor(vCPUs/2))</text>
-    </svg>
-  </figure>
 </section>
 
-<section id="installs">
-  <h2><span class="n">1</span>Mandatory installs</h2>
-  <p class="sub">Install, then check.</p>
-  <div class="tablewrap"><table>
-    <thead><tr><th>What</th><th>Install</th><th>Check</th></tr></thead>
-    <tbody>
-    <tr><td data-label="What">Classic Arca running an Omnigent host</td>
-      <td data-label="Install"><div class="code"><pre>isaac omni start</pre></div>Signs in and registers the machine. Or run it as a service:<div class="code"><pre>omnigent host enable</pre></div></td>
-      <td data-label="Check"><code>omnigent host status</code></td></tr>
-    <tr><td data-label="What">Claude Code + the Superpowers plugin</td>
-      <td data-label="Install">Inside Claude Code:<div class="code"><pre>/plugin install superpowers@anthropic-plugin-directory</pre></div></td>
-      <td data-label="Check">Skills must be listed:
-        <ul class="tight"><li>brainstorming</li><li>writing-plans</li><li>using-git-worktrees</li><li>subagent-driven-development</li><li>test-driven-development</li><li>verification-before-completion</li><li>finishing-a-development-branch</li></ul>
-        Parallel also needs <code>dispatching-parallel-agents</code>.</td></tr>
-    <tr><td data-label="What">Databricks CLI &ge; 1.31.0 with Genie</td>
-      <td data-label="Install"><div class="code"><pre>databricks auth login --profile &lt;profile&gt;</pre></div>You run it yourself. Default profile for Genie One: <code>logfood</code>.</td>
-      <td data-label="Check"><div class="code"><pre>databricks --version
+<section id="installs" class="lift light">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow" data-reveal><span class="num">1</span>Step one</p>
+      <h2 data-split>Mandatory installs</h2>
+      <p class="lede" data-reveal>Install, then check.</p>
+    </div>
+    <div class="igrid">
+      <article class="icard paper" data-reveal>
+        <h3>Classic Arca running an Omnigent host <span class="badge hot">Required</span></h3>
+        <div class="col"><p class="lab">Install</p>
+          <div class="code"><pre>isaac omni start</pre></div>
+          <p>Signs in and registers the machine. Or run it as a service:</p>
+          <div class="code"><pre>omnigent host enable</pre></div></div>
+        <div class="col"><p class="lab">Check</p>
+          <div class="code"><pre>omnigent host status</pre></div></div>
+      </article>
+      <article class="icard paper" data-reveal>
+        <h3>Claude Code + the Superpowers plugin <span class="badge hot">Required</span></h3>
+        <div class="col"><p class="lab">Install</p>
+          <p>Inside Claude Code:</p>
+          <div class="code"><pre>/plugin install superpowers@anthropic-plugin-directory</pre></div></div>
+        <div class="col"><p class="lab">Check</p>
+          <p>Skills must be listed:</p>
+          <ul class="skills"><li>brainstorming</li><li>writing-plans</li><li>using-git-worktrees</li><li>subagent-driven-development</li><li>test-driven-development</li><li>verification-before-completion</li><li>finishing-a-development-branch</li></ul>
+          <p>Parallel also needs <code>dispatching-parallel-agents</code>.</p></div>
+      </article>
+      <article class="icard paper" data-reveal>
+        <h3>Databricks CLI &ge; 1.31.0 with Genie <span class="badge hot">Required</span></h3>
+        <div class="col"><p class="lab">Install</p>
+          <div class="code"><pre>databricks auth login --profile &lt;profile&gt;</pre></div>
+          <p>You run it yourself. Default profile for Genie One: <code>logfood</code>.</p></div>
+        <div class="col"><p class="lab">Check</p>
+          <div class="code"><pre>databricks --version
 databricks genie ask --help
-databricks current-user me --profile &lt;profile&gt;</pre></div></td></tr>
-    <tr><td data-label="What">GitHub CLI</td>
-      <td data-label="Install"><div class="code"><pre>gh auth login</pre></div>You run it yourself.</td>
-      <td data-label="Check"><code>gh auth status</code><br>Must show the same account that pushes.</td></tr>
-    <tr><td data-label="What">Optional: oh-my-claudecode</td>
-      <td data-label="Install">Alternative engine:<div class="code"><pre>/plugin marketplace add https://github.com/Yeachan-Heo/oh-my-claudecode
+databricks current-user me --profile &lt;profile&gt;</pre></div></div>
+      </article>
+      <article class="icard paper" data-reveal>
+        <h3>GitHub CLI <span class="badge hot">Required</span></h3>
+        <div class="col"><p class="lab">Install</p>
+          <div class="code"><pre>gh auth login</pre></div>
+          <p>You run it yourself.</p></div>
+        <div class="col"><p class="lab">Check</p>
+          <div class="code"><pre>gh auth status</pre></div>
+          <p>Must show the same account that pushes.</p></div>
+      </article>
+      <div class="ogrid">
+        <article class="ocard paper" data-reveal>
+          <h3>oh-my-claudecode <span class="badge">Optional</span></h3>
+          <p>Alternative engine:</p>
+          <div class="code"><pre>/plugin marketplace add https://github.com/Yeachan-Heo/oh-my-claudecode
 /plugin install oh-my-claudecode
-/omc-setup</pre></div></td><td data-label="Check">&ndash;</td></tr>
-    <tr><td data-label="What">Optional: Jira MCP</td><td data-label="Install">Only if work items come from Jira.</td><td data-label="Check">&ndash;</td></tr>
-    <tr><td data-label="What">Optional: Chrome</td><td data-label="Install">At <code>/usr/bin/google-chrome</code>. Used for Playwright checks of web UIs. Preinstalled on Arca.</td><td data-label="Check">&ndash;</td></tr>
-    </tbody></table></div>
-  <div class="callout"><b>Run interactive logins yourself.</b> In Claude Code type <code>! gh auth login</code>. Never paste tokens into a session.</div>
+/omc-setup</pre></div>
+        </article>
+        <article class="ocard paper" data-reveal>
+          <h3>Jira MCP <span class="badge">Optional</span></h3>
+          <p>Only if work items come from Jira.</p>
+        </article>
+        <article class="ocard paper" data-reveal>
+          <h3>Chrome <span class="badge">Optional</span></h3>
+          <p>At <code>/usr/bin/google-chrome</code>. Used for Playwright checks of web UIs. Preinstalled on Arca.</p>
+        </article>
+      </div>
+    </div>
+    <p class="callout" data-reveal><b>Run interactive logins yourself.</b> In Claude Code type <code>! gh auth login</code>. Never paste tokens into a session.</p>
+  </div>
 </section>
 
-<section id="setup">
-  <h2><span class="n">2</span>Setup</h2>
-  <p class="sub">Six steps.</p>
-  <ol class="steps">
-    <li><h3>Pick a git identity for each repo</h3>
-      <ul class="tight">
-        <li><b>Personal GitHub:</b> this should answer "Hi &lt;you&gt;!"
-          <div class="code"><pre>ssh -T git@github.com-ghec</pre></div>
-          Then point the remote at it:
-          <div class="code"><pre>git remote set-url origin git@github.com-ghec:&lt;you&gt;/&lt;repo&gt;.git</pre></div></li>
-        <li><b>Databricks (EMU) account:</b> works on Arca with no setup.
-          <div class="code"><pre>git@github.com:&lt;databricks-org&gt;/&lt;repo&gt;.git</pre></div></li>
-        <li><b>Either way,</b> set the repo-local author:
-          <div class="code"><pre>git config user.name "&lt;name&gt;"
-git config user.email "&lt;email&gt;"</pre></div></li>
-      </ul>
-      <p>Plain github.com on an Arca is always your EMU <code>_data</code> account.</p></li>
-    <li><h3>Keep the Arca awake</h3>
-      Run on your <b>Mac</b>:
-      <div class="code"><pre>arca extend workweek</pre></div>
-      Or <code>overnight</code>. Arcas stop after 60 minutes idle. An instance lives at most 7 days.</li>
-    <li><h3>Import both templates into Omnigent</h3>
-      Sharing is off on isaac.databricks.com, so each person imports. Open any Omnigent session:
-      <div class="code"><pre>isaac omni claude</pre></div>
-      Send:
-      <div class="code"><pre>Read `workflows/partyfact-base.workflow.json` from this kit and save it as my workflow with `sys_workflow_save`, using its name, description and steps verbatim. Don't run it.</pre></div>
-      Repeat for <code>partyfact-parallel.workflow.json</code>. On <code>name_taken</code>, save under a new name.</li>
-    <li><h3>Run it</h3>
-      <div class="code"><pre>cd ~/src/&lt;repo&gt; &amp;&amp; isaac omni claude</pre></div>
-      Then send:
-      <div class="code"><pre>Run the PartyFact (Base) workflow. Factory `&lt;name&gt;`, repo `&lt;owner&gt;/&lt;repo&gt;`, profile `logfood`, tracker `github`.</pre></div>
-      <ul class="tight"><li>Trackers: <code>github</code>, <code>jira</code> or <code>prompt</code></li><li>PR style: ready or draft</li><li>Watch mode: on or off</li></ul></li>
-    <li><h3>First run</h3>
-      <ul class="tight"><li>You answer a short Director interview, once.</li><li>It writes <code>.factory/&lt;name&gt;/FACTORY.md</code> (git-ignored).</li><li>It must pass an Opus READY gate.</li></ul></li>
-    <li><h3>Steer</h3>
-      <ul class="tight">
-        <li><code>factory off</code> / <code>factory on</code></li>
-        <li><code>On PR #42, ...</code> to request changes</li>
-        <li>The dashboard opens beside the chat on desktop and phone.</li>
-        <li>You review and merge PRs yourself.</li>
-      </ul></li>
-  </ol>
+<section id="setup" class="lift oat">
+  <div class="wrap split">
+    <div class="head">
+      <p class="eyebrow" data-reveal><span class="num">2</span>Step two</p>
+      <h2 data-split>Setup</h2>
+      <p class="lede" data-reveal>Six steps.</p>
+    </div>
+    <ol class="steps">
+      <li data-reveal><h3>Pick a git identity for each repo</h3>
+        <p><b>Personal GitHub:</b> this should answer "Hi &lt;you&gt;!"</p>
+        <div class="code"><pre>ssh -T git@github.com-ghec</pre></div>
+        <p>Then point the remote at it:</p>
+        <!-- rendered text of the next block: git remote set-url origin git@github.com-ghec:<you>/<repo>.git -->
+        <div class="code"><pre>git remote set-url origin git@github.com-ghec:&lt;you&gt;/&lt;repo&gt;.git</pre></div>
+        <p><b>Databricks (EMU) account:</b> works on Arca with no setup.</p>
+        <div class="code"><pre>git@github.com:&lt;databricks-org&gt;/&lt;repo&gt;.git</pre></div>
+        <p><b>Either way,</b> set the repo-local author:</p>
+        <div class="code"><pre>git config user.name "&lt;name&gt;"
+git config user.email "&lt;email&gt;"</pre></div>
+        <p>Plain github.com on an Arca is always your EMU <code>_data</code> account.</p></li>
+      <li data-reveal><h3>Keep the Arca awake</h3>
+        <p>Run on your <b>Mac</b>:</p>
+        <div class="code"><pre>arca extend workweek</pre></div>
+        <p>Or <code>overnight</code>. Arcas stop after 60 minutes idle. An instance lives at most 7 days.</p></li>
+      <li data-reveal id="import"><h3>Import both templates into Omnigent</h3>
+        <p>Sharing is off on isaac.databricks.com, so each person imports. Open any Omnigent session:</p>
+        <div class="code"><pre>isaac omni claude</pre></div>
+        <p>Send:</p>
+        <div class="code say-b"><pre>Read `workflows/partyfact-base.workflow.json` from this kit and save it as my workflow with `sys_workflow_save`, using its name, description and steps verbatim. Don't run it.</pre></div>
+        <p>Repeat for <code>partyfact-parallel.workflow.json</code>. On <code>name_taken</code>, save under a new name.</p></li>
+      <li data-reveal><h3>Run it</h3>
+        <div class="code"><pre>cd ~/src/&lt;repo&gt; &amp;&amp; isaac omni claude</pre></div>
+        <p>Then send:</p>
+        <div class="code say-b"><pre>Run the PartyFact (Base) workflow. Factory `&lt;name&gt;`, repo `&lt;owner&gt;/&lt;repo&gt;`, profile `logfood`, tracker `github`.</pre></div>
+        <ul class="dots"><li>Trackers: <code>github</code>, <code>jira</code> or <code>prompt</code></li><li>PR style: ready or draft</li><li>Watch mode: on or off</li></ul></li>
+      <li data-reveal><h3>First run</h3>
+        <ul class="dots"><li>You answer a short Director interview, once.</li><li>It writes <code>.factory/&lt;name&gt;/FACTORY.md</code> (git-ignored).</li><li>It must pass an Opus READY gate.</li></ul></li>
+      <li data-reveal><h3>Steer</h3>
+        <ul class="dots">
+          <li><code>factory off</code> / <code>factory on</code></li>
+          <li><code>On PR #42, ...</code> to request changes</li>
+          <li>The dashboard opens beside the chat on desktop and phone.</li>
+          <li>You review and merge PRs yourself.</li>
+        </ul></li>
+    </ol>
+  </div>
 </section>
 
-<section id="parallel">
-  <h2><span class="n">3</span>Go parallel</h2>
-  <p class="sub">Say it, or set it.</p>
-  <div class="code"><pre>Run the PartyFact Parallel workflow on `&lt;owner&gt;/&lt;repo&gt;` with parallel: 3</pre></div>
-  <p>Or put <code>parallel: 3</code> in <code>FACTORY.md</code>. <code>auto</code> means the cap.</p>
-  <p><b>The cap is floor(vCPUs/2).</b> That is 4 on an 8-vCPU Arca.</p>
-  <h3>You get fewer workers when</h3>
-  <ul class="check">
-    <li>It's the first run. It stays at 1 until <code>AGENTS.md</code>, <code>.gitignore</code> and <code>project-knowhow/README.md</code> are on main.</li>
-    <li>Items touch the same files, or share a deploy target, port or database. Those wait.</li>
-    <li>The Director isn't running in the repo's main folder.</li>
-  </ul>
+<section id="go-parallel" class="lift dark">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow" data-reveal><span class="num">3</span>Step three</p>
+      <h2 data-split>Go parallel</h2>
+      <p class="lede" data-reveal>Say it, or set it.</p>
+    </div>
+    <div class="gp">
+      <div class="panel glass" data-reveal>
+        <h3>Ask for it</h3>
+        <div class="code say-b"><pre>Run the PartyFact Parallel workflow on `&lt;owner&gt;/&lt;repo&gt;` with parallel: 3</pre></div>
+        <p>Or put <code>parallel: 3</code> in <code>FACTORY.md</code>. <code>auto</code> means the cap.</p>
+        <p><b>The cap is floor(vCPUs/2).</b> That is 4 on an 8-vCPU Arca.</p>
+        <p class="big"><strong data-count="4">4</strong><span>workers at once on an 8-vCPU Arca</span></p>
+      </div>
+      <div class="panel glass" data-reveal>
+        <h3>You get fewer workers when</h3>
+        <ul class="check one warn">
+          <li>It's the first run. It stays at 1 until <code>AGENTS.md</code>, <code>.gitignore</code> and <code>project-knowhow/README.md</code> are on main.</li>
+          <li>Items touch the same files, or share a deploy target, port or database. Those wait.</li>
+          <li>The Director isn't running in the repo's main folder.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="clone">
-  <h2><span class="n">4</span>Clone it for your own factory</h2>
-  <p class="sub">Checklist.</p>
-  <ul class="check">
-    <li>Save a copy under a new name (e.g. "PartyFact (Base) + DABs deploy"). Never edit the original, so runs stay comparable.</li>
-    <li>Keep step ids stable. Add new steps with <code>depends_on</code>.</li>
-    <li>Limits: description &le; 2,000 characters, &le; 100 steps, ids match <code>^[a-z0-9][a-z0-9_-]{0,63}$</code>.</li>
-    <li>Project-specific settings go in that repo's <code>FACTORY.md</code>, not in the workflow.</li>
-    <li>One factory name per repo and initiative. Several per repo is fine.</li>
-    <li>Change the shared template only after an independent Opus review says "very confident".</li>
-    <li>To share your version, export it as JSON. Others import it the same way (setup step 3).</li>
-  </ul>
+<section id="clone" class="lift light">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow" data-reveal><span class="num">4</span>Step four</p>
+      <h2 data-split>Clone it for your own factory</h2>
+      <p class="lede" data-reveal>Checklist.</p>
+    </div>
+    <ul class="check">
+      <li class="paper" data-reveal>Save a copy under a new name (e.g. "PartyFact (Base) + DABs deploy"). Never edit the original, so runs stay comparable.</li>
+      <li class="paper" data-reveal>Keep step ids stable. Add new steps with <code>depends_on</code>.</li>
+      <li class="paper" data-reveal>Limits: description &le; 2,000 characters, &le; 100 steps, ids match <code>^[a-z0-9][a-z0-9_-]{0,63}$</code>.</li>
+      <li class="paper" data-reveal>Project-specific settings go in that repo's <code>FACTORY.md</code>, not in the workflow.</li>
+      <li class="paper" data-reveal>One factory name per repo and initiative. Several per repo is fine.</li>
+      <li class="paper" data-reveal>Change the shared template only after an independent Opus review says "very confident".</li>
+      <li class="paper" data-reveal>To share your version, export it as JSON. Others import it the same way (<a href="#import">setup step 3</a>).</li>
+    </ul>
+  </div>
+</section>
+
+<section id="faq" class="lift oat">
+  <div class="wrap split">
+    <div class="head">
+      <p class="eyebrow" data-reveal>FAQ</p>
+      <h2 data-split>Questions, answered.</h2>
+      <p class="lede" data-reveal>Twelve short answers.</p>
+    </div>
+    <div class="faq" data-reveal>
+      <div class="faq-item"><h3><button class="faq-q" type="button" id="q1" aria-expanded="true" aria-controls="a1">Which template should I start with?<i aria-hidden="true"></i></button></h3>
+        <div class="faq-a" id="a1" role="region" aria-labelledby="q1"><div><div class="in"><p>Base. Switch to Parallel once your repo has several independent items queued.</p></div></div></div></div>
+      <div class="faq-item"><h3><button class="faq-q" type="button" id="q2" aria-expanded="true" aria-controls="a2">How do I run three items at once?<i aria-hidden="true"></i></button></h3>
+        <div class="faq-a" id="a2" role="region" aria-labelledby="q2"><div><div class="in"><p>Use PartyFact Parallel and add <code>parallel: 3</code> to the run request, or set it in <code>.factory/&lt;name&gt;/FACTORY.md</code>. <code>auto</code> uses the cap, floor(vCPUs/2), which is 4 on an 8-vCPU Arca.</p></div></div></div></div>
+      <div class="faq-item"><h3><button class="faq-q" type="button" id="q3" aria-expanded="true" aria-controls="a3">Why did I get fewer workers than I asked for?<i aria-hidden="true"></i></button></h3>
+        <div class="faq-a" id="a3" role="region" aria-labelledby="q3"><div><div class="in"><ul class="dots">
+          <li><b>First run:</b> it stays at 1 until <code>AGENTS.md</code>, <code>.gitignore</code> and <code>project-knowhow/README.md</code> are on main.</li>
+          <li><b>Overlap:</b> items that touch the same files, or share a deploy target, port or database, wait for a later batch.</li>
+          <li><b>Wrong folder:</b> the Director isn't running in the repo's main checkout.</li></ul></div></div></div></div>
+      <div class="faq-item"><h3><button class="faq-q" type="button" id="q4" aria-expanded="true" aria-controls="a4">Does it ever merge or push to main?<i aria-hidden="true"></i></button></h3>
+        <div class="faq-a" id="a4" role="region" aria-labelledby="q4"><div><div class="in"><p>No. It pushes feature branches and opens PRs. You review and merge.</p></div></div></div></div>
+      <div class="faq-item"><h3><button class="faq-q" type="button" id="q5" aria-expanded="true" aria-controls="a5">How do I pause it?<i aria-hidden="true"></i></button></h3>
+        <div class="faq-a" id="a5" role="region" aria-labelledby="q5"><div><div class="in"><p>Type <code>factory off</code>, and <code>factory on</code> to resume.</p><ul class="dots">
+          <li><b>Base:</b> finishes its current commit, then stops.</li>
+          <li><b>Parallel:</b> stops starting new items; running workers finish theirs.</li></ul></div></div></div></div>
+      <div class="faq-item"><h3><button class="faq-q" type="button" id="q6" aria-expanded="true" aria-controls="a6">Why can't I see a teammate's workflow in Omnigent?<i aria-hidden="true"></i></button></h3>
+        <div class="faq-a" id="a6" role="region" aria-labelledby="q6"><div><div class="in"><p>Workflow sharing is off on isaac.databricks.com. Everyone imports the JSON (<a href="#import">Setup, step 3</a>). If you get <code>name_taken</code>, save it under a new name.</p></div></div></div></div>
+      <div class="faq-item"><h3><button class="faq-q" type="button" id="q7" aria-expanded="true" aria-controls="a7">My GitHub account or Databricks' (EMU) account?<i aria-hidden="true"></i></button></h3>
+        <div class="faq-a" id="a7" role="region" aria-labelledby="q7"><div><div class="in"><p>Either one, chosen per repo. On an Arca, plain <code>github.com</code> is always your EMU <code>_data</code> account. For a personal account, use the <code>github.com-ghec</code> SSH alias.</p></div></div></div></div>
+      <div class="faq-item"><h3><button class="faq-q" type="button" id="q8" aria-expanded="true" aria-controls="a8">Superpowers or oh-my-claudecode?<i aria-hidden="true"></i></button></h3>
+        <div class="faq-a" id="a8" role="region" aria-labelledby="q8"><div><div class="in"><p>The templates use Superpowers skills, so install it. oh-my-claudecode is optional and would need your own clone of the workflow.</p></div></div></div></div>
+      <div class="faq-item"><h3><button class="faq-q" type="button" id="q9" aria-expanded="true" aria-controls="a9">Where does the factory keep its state?<i aria-hidden="true"></i></button></h3>
+        <div class="faq-a" id="a9" role="region" aria-labelledby="q9"><div><div class="in"><p>In <code>.factory/&lt;name&gt;/</code> in your repo: <code>FACTORY.md</code>, <code>state.json</code> and <code>dashboard.html</code>. It's git-ignored and never committed.</p></div></div></div></div>
+      <div class="faq-item"><h3><button class="faq-q" type="button" id="q10" aria-expanded="true" aria-controls="a10">How do I customize it?<i aria-hidden="true"></i></button></h3>
+        <div class="faq-a" id="a10" role="region" aria-labelledby="q10"><div><div class="in"><ul class="dots">
+          <li>Save a copy under a new name; don't edit the original.</li>
+          <li>Keep the step ids, and add new steps with <code>depends_on</code>.</li>
+          <li>Put project-specific rules in <code>FACTORY.md</code>, not the workflow.</li>
+          <li>Limits: description &le; 2,000 characters, &le; 100 steps.</li></ul></div></div></div></div>
+      <div class="faq-item"><h3><button class="faq-q" type="button" id="q11" aria-expanded="true" aria-controls="a11">Does it work on Arclets?<i aria-hidden="true"></i></button></h3>
+        <div class="faq-a" id="a11" role="region" aria-labelledby="q11"><div><div class="in"><p>It was built and tested on a Classic Arca. On a new Arclet, reinstall the Superpowers plugin, because the plugin files don't sync.</p></div></div></div></div>
+      <div class="faq-item"><h3><button class="faq-q" type="button" id="q12" aria-expanded="true" aria-controls="a12">My Arca shut down overnight.<i aria-hidden="true"></i></button></h3>
+        <div class="faq-a" id="a12" role="region" aria-labelledby="q12"><div><div class="in"><p>Arcas stop after 60 minutes idle. Run <code>arca extend overnight</code> or <code>arca extend workweek</code> <b>on your Mac</b>. An instance lasts at most 7 days.</p></div></div></div></div>
+    </div>
+  </div>
 </section>
 </main>
-
 <footer><div class="wrap">
-  <span class="brand">databricks</span> &nbsp;Two files: <code>workflows/partyfact-base.workflow.json</code>, <code>workflows/partyfact-parallel.workflow.json</code>. &nbsp;2026-12-14
+  <div>
+    <a class="brand" href="index.html">databricks<span>DEFT</span></a>
+    <p>Databricks Enterprise Factory Templates. Two files: <code>workflows/partyfact-base.workflow.json</code>, <code>workflows/partyfact-parallel.workflow.json</code>.</p>
+  </div>
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a><a href="getting-started.html">Getting started</a><a href="https://github.com/datasciencemonkey/deft">github.com/datasciencemonkey/deft</a>
+  </nav>
+  <p class="fine"><span>MIT License</span><span>2026-12-14</span></p>
 </div></footer>
-
 <script>
-document.querySelectorAll('.code').forEach(function(b){
-  var btn=document.createElement('button');
+(function(){
+'use strict';
+var d=document,root=d.documentElement,D=window.__deft||{stat:true};
+var STATIC=D.stat,QSTATIC=/[?&]static\b/.test(location.search);
+function $(s,c){return (c||d).querySelector(s)}
+function $$(s,c){return Array.prototype.slice.call((c||d).querySelectorAll(s))}
+
+/* copy buttons */
+$$('.code').forEach(function(b){
+  var pre=$('pre',b),btn=d.createElement('button');
   btn.className='copy';btn.type='button';btn.textContent='Copy';btn.setAttribute('aria-label','Copy code');
+  function done(){btn.textContent='Copied';btn.classList.add('ok');setTimeout(function(){btn.textContent='Copy';btn.classList.remove('ok')},1400)}
   btn.addEventListener('click',function(){
-    var t=b.querySelector('pre').innerText;
-    var done=function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},1400)};
+    var t=pre.textContent;
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,done)}
-    else{var r=document.createRange();r.selectNodeContents(b.querySelector('pre'));var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy')}catch(e){}s.removeAllRanges();done()}
+    else{var r=d.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);try{d.execCommand('copy')}catch(e){}s.removeAllRanges();done()}
   });
   b.appendChild(btn);
 });
+
+/* nav */
+var nav=$('.nav'),tog=$('.nav-toggle');
+if(tog){
+  var setNav=function(o){nav.classList.toggle('open',o);tog.setAttribute('aria-expanded',o?'true':'false')};
+  tog.addEventListener('click',function(){setNav(!nav.classList.contains('open'))});
+  $$('.nav-links a').forEach(function(a){a.addEventListener('click',function(){setNav(false)})});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){setNav(false);tog.focus()}});
+}
+function onScroll(){nav.classList.toggle('scrolled',window.scrollY>12)}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* faq accordion */
+$$('.faq-item').forEach(function(it,i){
+  var b=$('.faq-q',it);
+  function set(o){it.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}
+  set(QSTATIC||i===0);
+  b.addEventListener('click',function(){set(!it.classList.contains('open'))});
+});
+
+/* pointer glow on glass cards */
+$$('.glass').forEach(function(el){
+  el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')});
+});
+
+if(STATIC)return;
+
+/* ---------- GSAP ---------- */
+function motion(){
+  var gsap=window.gsap,ST=window.ScrollTrigger;
+  if(!gsap||!ST||motion.done)return;motion.done=1;
+  gsap.registerPlugin(ST);
+
+
+  /* staggered reveals */
+  var rev=$$('[data-reveal]');
+  if(rev.length){
+    gsap.set(rev,{autoAlpha:0,y:28});
+    ST.batch(rev,{start:'top 90%',once:true,onEnter:function(b){gsap.to(b,{autoAlpha:1,y:0,duration:.85,ease:'power3.out',stagger:.08,overwrite:true})}});
+  }
+
+  /* counters */
+  $$('[data-count]').forEach(function(el){
+    if(el.hasAttribute('data-scrub'))return;
+    var n=+el.getAttribute('data-count'),o={v:0};
+    ST.create({trigger:el,start:'top 95%',once:true,onEnter:function(){gsap.to(o,{v:n,duration:1.4,ease:'power2.out',delay:.6,onUpdate:function(){el.textContent=Math.round(o.v)}})}});
+  });
+
+  /* split-line headline reveals (SplitText), with a plain fade as fallback */
+  var Split=window.SplitText;
+  if(Split)gsap.registerPlugin(Split);
+  $$('h2[data-split]').forEach(function(h){
+    if(Split&&Split.create){
+      Split.create(h,{type:'lines',mask:'lines',autoSplit:true,onSplit:function(s){
+        return gsap.from(s.lines,{yPercent:115,duration:1.05,ease:'power4.out',stagger:.1,scrollTrigger:{trigger:h,start:'top 90%',once:true}});
+      }});
+    }else{
+      gsap.set(h,{autoAlpha:0,y:28});
+      ST.create({trigger:h,start:'top 90%',once:true,onEnter:function(){gsap.to(h,{autoAlpha:1,y:0,duration:.85,ease:'power3.out'})}});
+    }
+  });
+
+  /* svg strokes draw in (DrawSVGPlugin, falling back to stroke-dashoffset) */
+  var Draw=window.DrawSVGPlugin;
+  if(Draw)gsap.registerPlugin(Draw);
+  $$('svg[data-draw]').forEach(function(svg){
+    var paths=$$('.draw',svg),nodes=$$('.node',svg),dots=$$('.dot',svg),fd=$$('.fdot',svg);
+    gsap.set(nodes,{autoAlpha:0,y:12});
+    gsap.set(dots,{autoAlpha:0});
+    gsap.set(fd,{visibility:'hidden'});
+    var tl=gsap.timeline({scrollTrigger:{trigger:svg,start:'top 78%',once:true}});
+    tl.to(nodes,{autoAlpha:1,y:0,duration:.55,ease:'power2.out',stagger:.07});
+    if(Draw)tl.from(paths,{drawSVG:'0%',duration:.9,ease:'power2.inOut',stagger:.16},.3);
+    else{
+      paths.forEach(function(p){var l=p.getTotalLength();p.style.strokeDasharray=l+' '+l;p.style.strokeDashoffset=l});
+      tl.to(paths,{strokeDashoffset:0,duration:.9,ease:'power2.inOut',stagger:.16,onComplete:function(){paths.forEach(function(p){p.style.strokeDasharray='';p.style.strokeDashoffset=''})}},.3);
+    }
+    tl.to(dots,{autoAlpha:1,duration:.3,stagger:.06},.7)
+      .set(fd,{visibility:'visible'});
+  });
+
+
+  var fan=$('.fanout');
+  /* wait for webfonts so the pin decision measures the final layout */
+  if(fan)(d.fonts&&d.fonts.ready?d.fonts.ready:Promise.resolve()).then(function(){
+    var mm=gsap.matchMedia();
+    mm.add('(min-width: 1021px)',function(){
+      var pin=$('.par-pin'),lanes=$$('.lane',fan),nv=$('#nval'),o={v:1};
+      var fits=pin.offsetHeight<=window.innerHeight-96;
+      var tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:fits?
+        {trigger:pin,start:function(){return 'top '+Math.max(84,(window.innerHeight-pin.offsetHeight)/2+20)+'px'},end:'+=1500',pin:true,scrub:.6,anticipatePin:1,invalidateOnRefresh:true}:
+        {trigger:fan,start:'top 78%',end:'bottom 60%',scrub:.6}});
+      tl.fromTo('.fo-dir',{autoAlpha:.3,scale:.94},{autoAlpha:1,scale:1,duration:.5})
+        .fromTo('.fo-fan',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.7})
+        .fromTo(lanes,{autoAlpha:0,x:-28},{autoAlpha:1,x:0,duration:.45,stagger:.14},'-=.45')
+        .addLabel('run','-=.2');
+      lanes.forEach(function(l,i){
+        tl.fromTo($$('.chip',l),{opacity:.22},{opacity:1,duration:.25,stagger:.22},'run+='+(i*.16))
+          .fromTo($('.lane-bar i',l),{width:'0%'},{width:'100%',duration:1.5},'run+='+(i*.16));
+      });
+      if(nv)tl.fromTo(o,{v:1},{v:4,duration:.9,onUpdate:function(){nv.textContent=Math.round(o.v)}},'run');
+      tl.fromTo('.fo-join',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.7},'run+=1.5')
+        .fromTo('.fo-merge',{autoAlpha:.3,scale:.94},{autoAlpha:1,scale:1,duration:.5},'-=.2')
+        .to({},{duration:.4});
+      return function(){if(nv)nv.textContent='4'};
+    });
+    mm.add('(max-width: 1020px)',function(){
+      var its=$$('.fo-node,.lane',fan);
+      gsap.fromTo(its,{autoAlpha:0,y:22},{autoAlpha:1,y:0,duration:.7,ease:'power3.out',stagger:.1,scrollTrigger:{trigger:fan,start:'top 82%',once:true}});
+    });
+    ST.sort();ST.refresh();
+  });
+
+  /* hero copy drifts away on scroll */
+  var hc=$('.hero-copy');
+  if(hc)gsap.to(hc,{yPercent:-10,opacity:.25,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom 30%',scrub:true}});
+
+  /* magnetic CTAs */
+  if(window.matchMedia('(pointer:fine)').matches){
+    $$('.magnetic').forEach(function(el){
+      var x=gsap.quickTo(el,'x',{duration:.45,ease:'power3'}),y=gsap.quickTo(el,'y',{duration:.45,ease:'power3'});
+      el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();x((e.clientX-r.left-r.width/2)*.28);y((e.clientY-r.top-r.height/2)*.4)});
+      el.addEventListener('pointerleave',function(){x(0);y(0)});
+    });
+  }
+  ST.sort();
+  window.addEventListener('load',function(){ST.refresh()});
+  if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){ST.refresh()});
+}
+D.go=motion;if(D.ready)motion();
+
+/* ---------- Three.js hero ---------- */
+var canvas=$('#gl');
+if(!canvas)return;
+var gl=null;
+try{var probe=d.createElement('canvas');gl=probe.getContext('webgl2')||probe.getContext('webgl')}catch(e){}
+if(!gl)return;
+import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js').then(function(THREE){
+  var hero=$('.hero'),art=$('.hero-art'),renderer;
+  try{renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true,powerPreference:'high-performance'})}catch(e){return}
+  var small=window.innerWidth<760;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.setClearColor(0x000000,0);
+  var scene=new THREE.Scene();scene.fog=new THREE.Fog(0x071216,20,60);
+  var cam=new THREE.PerspectiveCamera(38,1,.1,200);
+  var world=new THREE.Group();scene.add(world);
+  var ADD=THREE.AdditiveBlending,X0=-7,X1=7;
+
+  /* paths: [0..3] worker lanes, 4 inbound, 5 outbound; cubic bezier, 12 floats */
+  var ly=[2.9,1,-1,-2.9],lz=[-1.3,.9,-.7,1.5],P=[];
+  ly.forEach(function(y,i){P.push([X0,0,0, -3.4,y,lz[i], 3.4,y,lz[i], X1,0,0])});
+  P.push([-19,0,0, -15,0,0, -11,0,0, X0,0,0]);
+  P.push([X1,0,0, 11,0,0, 15,0,0, 19,0,0]);
+  function bez(L,t,o,k){var u=1-t,a=u*u*u,b=3*u*u*t,c=3*u*t*t,e=t*t*t;
+    o[k]=a*L[0]+b*L[3]+c*L[6]+e*L[9];o[k+1]=a*L[1]+b*L[4]+c*L[7]+e*L[10];o[k+2]=a*L[2]+b*L[5]+c*L[8]+e*L[11]}
+
+  /* lane guide lines */
+  P.forEach(function(L,i){
+    var n=i<4?90:2,arr=new Float32Array(n*3);
+    for(var j=0;j<n;j++)bez(L,j/(n-1),arr,j*3);
+    var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(arr,3));
+    world.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:i<4?0xFF3621:0x9FB6BD,transparent:true,opacity:i<4?.34:.16,blending:ADD,depthWrite:false,fog:false})));
+  });
+
+  /* soft additive points */
+  var uni={uScale:{value:1},uTime:{value:0}};
+  var pmat=new THREE.ShaderMaterial({uniforms:uni,transparent:true,depthWrite:false,blending:ADD,
+    vertexShader:'attribute float aSize;attribute vec3 aColor;attribute float aAlpha;attribute float aPhase;uniform float uScale;uniform float uTime;varying vec3 vC;varying float vA;void main(){vC=aColor;vA=aAlpha;vec4 mv=modelViewMatrix*vec4(position,1.0);gl_PointSize=max(1.5,aSize*(1.0+.3*sin(uTime*2.2+aPhase))*uScale/-mv.z);gl_Position=projectionMatrix*mv;}',
+    fragmentShader:'precision mediump float;varying vec3 vC;varying float vA;void main(){float r=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,r);gl_FragColor=vec4(vC,a*a*vA);}'});
+
+  var perLane=small?170:520,perEnd=small?50:130,N=perLane*4+perEnd*2;
+  var pos=new Float32Array(N*3),col=new Float32Array(N*3),alp=new Float32Array(N),siz=new Float32Array(N),pha=new Float32Array(N);
+  var pl=new Uint8Array(N),pt=new Float32Array(N),pv=new Float32Array(N),po=new Float32Array(N*3),pm=new Float32Array(N);
+  function rnd(){return Math.random()}
+  function gauss(){return (rnd()+rnd()+rnd()-1.5)/1.5}
+  var k=0;
+  for(var li=0;li<6;li++){
+    var cnt=li<4?perLane:perEnd;
+    for(var j=0;j<cnt;j++,k++){
+      pl[k]=li;pt[k]=rnd();pv[k]=(li<4?.035+rnd()*.05:.07+rnd()*.06);
+      var sp=li<4?.3:.1;po[k*3]=gauss()*sp*.5;po[k*3+1]=gauss()*sp;po[k*3+2]=gauss()*sp;
+      siz[k]=(rnd()<.05?.3:.07+rnd()*.13);pha[k]=rnd()*6.28;pm[k]=rnd();
+    }
+  }
+  var pg=new THREE.BufferGeometry();
+  pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  pg.setAttribute('aColor',new THREE.BufferAttribute(col,3));
+  pg.setAttribute('aAlpha',new THREE.BufferAttribute(alp,1));
+  pg.setAttribute('aSize',new THREE.BufferAttribute(siz,1));
+  pg.setAttribute('aPhase',new THREE.BufferAttribute(pha,1));
+  var flow=new THREE.Points(pg,pmat);flow.frustumCulled=false;world.add(flow);
+  function sstep(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
+  function flowUpdate(dt){
+    for(var i=0;i<N;i++){
+      var t=pt[i]+pv[i]*dt;if(t>1)t-=1;pt[i]=t;
+      var L=pl[i],i3=i*3;bez(P[L],t,pos,i3);
+      var env=L<4?.12+.88*Math.sin(Math.PI*t):1;
+      pos[i3]+=po[i3]*env;pos[i3+1]+=po[i3+1]*env;pos[i3+2]+=po[i3+2]*env;
+      var m=pm[i],w;
+      if(L<4){w=sstep(.7,1,t)*.85;col[i3]=1;col[i3+1]=.21+m*.3+w*.6*(1-m*.3);col[i3+2]=.13+m*.22+w*.72;alp[i]=.9}
+      else if(L===4){col[i3]=.72;col[i3+1]=.82;col[i3+2]=.86;alp[i]=sstep(0,.55,t)*.55}
+      else{col[i3]=1;col[i3+1]=.9;col[i3+2]=.84;alp[i]=(1-sstep(.35,1,t))*.9}
+    }
+    pg.attributes.position.needsUpdate=true;pg.attributes.aColor.needsUpdate=true;pg.attributes.aAlpha.needsUpdate=true;
+  }
+
+  /* static points: lane stage nodes (steps 5,6,7) + dust */
+  var dust=small?140:320,SN=12+dust,sp2=new Float32Array(SN*3),sc=new Float32Array(SN*3),sa=new Float32Array(SN),ss=new Float32Array(SN),sph=new Float32Array(SN);
+  k=0;
+  for(li=0;li<4;li++)[.34,.5,.66].forEach(function(t){bez(P[li],t,sp2,k*3);sc[k*3]=1;sc[k*3+1]=.86;sc[k*3+2]=.8;sa[k]=1;ss[k]=.5;sph[k]=k;k++});
+  for(;k<SN;k++){sp2[k*3]=(rnd()-.5)*46;sp2[k*3+1]=(rnd()-.5)*22;sp2[k*3+2]=-14+rnd()*20;sc[k*3]=.5;sc[k*3+1]=.68;sc[k*3+2]=.74;sa[k]=.25+rnd()*.4;ss[k]=.06+rnd()*.12;sph[k]=rnd()*6.28}
+  var sg=new THREE.BufferGeometry();
+  sg.setAttribute('position',new THREE.BufferAttribute(sp2,3));sg.setAttribute('aColor',new THREE.BufferAttribute(sc,3));
+  sg.setAttribute('aAlpha',new THREE.BufferAttribute(sa,1));sg.setAttribute('aSize',new THREE.BufferAttribute(ss,1));sg.setAttribute('aPhase',new THREE.BufferAttribute(sph,1));
+  var stat=new THREE.Points(sg,pmat);stat.frustumCulled=false;world.add(stat);
+
+  /* glows */
+  var gc=d.createElement('canvas');gc.width=gc.height=128;var g2=gc.getContext('2d'),gr=g2.createRadialGradient(64,64,0,64,64,64);
+  gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.18,'rgba(255,255,255,.55)');gr.addColorStop(.45,'rgba(255,255,255,.14)');gr.addColorStop(1,'rgba(255,255,255,0)');
+  g2.fillStyle=gr;g2.fillRect(0,0,128,128);
+  var gtex=new THREE.CanvasTexture(gc);
+  function glow(x,c,s,o){var m=new THREE.Sprite(new THREE.SpriteMaterial({map:gtex,color:c,blending:ADD,depthWrite:false,transparent:true,opacity:o,fog:false}));m.position.set(x,0,0);m.scale.set(s,s,1);world.add(m);return m}
+  var gA=glow(X0,0xFF3621,6.4,.95),gA2=glow(X0,0xFFE2DA,1.7,1),gB=glow(X1,0xFFB4A6,4.2,.7),gB2=glow(X1,0xFFFFFF,1.2,1);
+  function wire(geo,c,o,x){var m=new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:c,transparent:true,opacity:o,blending:ADD,depthWrite:false,fog:false}));m.position.x=x;world.add(m);return m}
+  var core=wire(new THREE.IcosahedronGeometry(.78,1),0xFFB4A6,.9,X0),core2=wire(new THREE.IcosahedronGeometry(1.25,0),0xFF3621,.5,X0),pr=wire(new THREE.OctahedronGeometry(.6,0),0xFFFFFF,.85,X1);
+  function ring(r,x,c,o){var n=96,a=new Float32Array(n*3);for(var i=0;i<n;i++){var th=i/(n-1)*Math.PI*2;a[i*3]=0;a[i*3+1]=Math.cos(th)*r;a[i*3+2]=Math.sin(th)*r}
+    var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(a,3));var m=new THREE.Line(g,new THREE.LineBasicMaterial({color:c,transparent:true,opacity:o,blending:ADD,depthWrite:false,fog:false}));m.position.x=x;world.add(m);return m}
+  var rA=ring(1.75,X0,0xFF3621,.5),rB=ring(1.05,X1,0xFFD2CA,.45);
+  /* worker-lane gate rings where the lanes run parallel */
+  var gates=[];for(li=0;li<4;li++){var gp=[0,0,0];bez(P[li],.5,gp,0);var rr=ring(.36,0,0xFF8A78,.5);rr.position.set(gp[0],gp[1],gp[2]);gates.push(rr)}
+
+  /* floor grid for depth */
+  var grid=new THREE.GridHelper(120,40,0x2B4852,0x1A333C);grid.position.y=-4.6;grid.material.transparent=true;grid.material.opacity=.5;grid.material.depthWrite=false;scene.add(grid);
+
+  var W=0,H=0,baseZ=20,mx=0,my=0,tx=0,ty=0,sc0=0;
+  function resize(){
+    var w=hero.clientWidth,h=hero.clientHeight;if(!w||!h)return;W=w;H=h;
+    renderer.setSize(w,h,false);cam.aspect=w/h;
+    var tan=Math.tan(19*Math.PI/180),portrait=w/h<.9,sy=portrait?1.45:1;
+    world.scale.set(1,sy,sy);
+    var ar=art.getBoundingClientRect(),hr=hero.getBoundingClientRect();
+    var zW=8.3/(tan*cam.aspect),zH=6.6*sy*h/(2*tan*Math.max(120,ar.height)*1.12);
+    baseZ=Math.max(zW,zH,13);
+    var off=(ar.top+ar.height/2-hr.top)-h/2;
+    cam.setViewOffset(w,h,0,-off,w,h);
+    scene.fog.near=baseZ+2;scene.fog.far=baseZ+46;
+    uni.uScale.value=renderer.domElement.height*.5/tan*(portrait?.8:Math.max(1,baseZ/22));
+    cam.updateProjectionMatrix();
+  }
+  var time=0,last=0,raf=0,running=false,visible=true;
+  function draw(dt){
+    time+=dt;uni.uTime.value=time;flowUpdate(dt);
+    mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+    var p=Math.min(1,sc0);
+    cam.position.set(mx*2.6+Math.sin(time*.13)*1.1,2.2-my*1.6+Math.sin(time*.1)*.35+p*2.5,baseZ+p*7);
+    cam.lookAt(0,0,0);
+    world.rotation.y=-.1+mx*.07+p*.3;
+    core.rotation.x=time*.22;core.rotation.y=time*.31;core2.rotation.y=-time*.12;core2.rotation.z=time*.09;
+    pr.rotation.y=time*.5;pr.rotation.x=time*.2;
+    rA.rotation.z=.35+Math.sin(time*.3)*.25;rA.rotation.y=time*.2;rB.rotation.y=-time*.3;rB.rotation.z=.4;
+    var s=1+Math.sin(time*1.7)*.06;gA.scale.set(6.4*s,6.4*s,1);gA2.scale.set(1.7*s,1.7*s,1);
+    var s2=1+Math.sin(time*2.3+1)*.09;gB.scale.set(4.2*s2,4.2*s2,1);
+    for(var i=0;i<4;i++){var q=1+.18*Math.sin(time*1.6+i*1.4);gates[i].scale.set(q,q,q)}
+    renderer.render(scene,cam);
+  }
+  function frame(now){raf=requestAnimationFrame(frame);var dt=Math.min(.05,(now-last)/1000);last=now;draw(dt)}
+  function sync(){var want=visible&&!d.hidden;if(want&&!running){running=true;last=performance.now();raf=requestAnimationFrame(frame)}else if(!want&&running){running=false;cancelAnimationFrame(raf)}}
+  resize();
+  for(var w0=0;w0<40;w0++)flowUpdate(.05);
+  draw(0);hero.classList.add('gl-on');
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting;sync()},{threshold:0}).observe(hero);
+  d.addEventListener('visibilitychange',sync);
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){resize();if(!running)draw(0)},120)});
+  if(window.ResizeObserver)new ResizeObserver(function(){resize()}).observe(hero);
+  window.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;tx=e.clientX/window.innerWidth*2-1;ty=e.clientY/window.innerHeight*2-1},{passive:true});
+  window.addEventListener('scroll',function(){sc0=window.scrollY/Math.max(1,H)},{passive:true});
+  canvas.addEventListener('webglcontextlost',function(e){e.preventDefault();running=false;cancelAnimationFrame(raf);hero.classList.remove('gl-on')});
+  sync();
+}).catch(function(){});
+})();
 </script>
 </body>
 </html>
