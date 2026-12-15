@@ -416,7 +416,7 @@ footer .fine{grid-column:1/-1;max-width:none;display:flex;flex-wrap:wrap;gap:6px
   <div class="wrap">
     <p class="eyebrow" data-hero="1">Getting started</p>
     <h1 data-hero="2">Set up your <em>first factory.</em></h1>
-    <p class="lede" data-hero="3">Four Omnigent workflow templates for Claude Code on your Arca. The Director plans, builds with strict TDD in isolated git worktrees, verifies in the real running app, and opens PRs. It never auto-merges.</p>
+    <p class="lede" data-hero="3">Four Omnigent workflow templates for Claude Code on your Arca: Base, Parallel, and a Critic version of each. The Director plans, builds with strict TDD in isolated git worktrees, verifies in the real running app, and opens PRs. It never auto-merges.</p>
     <nav class="jump" aria-label="On this page" data-hero="4">
       <a class="glass" href="#installs"><small>1</small>Mandatory installs</a>
       <a class="glass" href="#setup"><small>2</small>Setup</a>
@@ -452,7 +452,7 @@ footer .fine{grid-column:1/-1;max-width:none;display:flex;flex-wrap:wrap;gap:6px
         <div class="col"><p class="lab">Check</p>
           <p>Skills must be listed:</p>
           <ul class="skills"><li>brainstorming</li><li>writing-plans</li><li>using-git-worktrees</li><li>subagent-driven-development</li><li>test-driven-development</li><li>verification-before-completion</li><li>finishing-a-development-branch</li></ul>
-          <p>Parallel also needs <code>dispatching-parallel-agents</code>.</p></div>
+          <p>Parallel and Critic Parallel also need <code>dispatching-parallel-agents</code>.</p></div>
       </article>
       <article class="icard paper" data-reveal>
         <h3>Databricks CLI &ge; 1.31.0 with Genie <span class="badge hot">Required</span></h3>
@@ -524,14 +524,16 @@ git config user.email "&lt;email&gt;"</pre></div>
         <div class="code"><pre>isaac omni claude</pre></div>
         <p>Send:</p>
         <div class="code say-b"><pre>Read `workflows/partyfact-base.workflow.json` from this kit and save it as my workflow with `sys_workflow_save`, using its name, description and steps verbatim. Don't run it.</pre></div>
+        <ul class="dots"><li><b>PartyFact (Base)</b>: 9 steps, one item at a time.</li><li><b>PartyFact Parallel</b>: the same 9 steps; steps 5&ndash;7 run for several items at once.</li><li><b>PartyFact Critic</b> and <b>PartyFact Critic Parallel</b>: Base and Parallel plus a product critic at step 9, just before the report (10 steps).</li></ul>
         <p>Repeat for any other template you want: <code>partyfact-parallel</code>, <code>partyfact-critic</code> or <code>partyfact-critic-parallel</code> (each a <code>.workflow.json</code> in <code>workflows/</code>). On <code>name_taken</code>, save under a new name.</p></li>
       <li data-reveal><h3>Run it</h3>
         <div class="code"><pre>cd ~/src/&lt;repo&gt; &amp;&amp; isaac omni claude</pre></div>
         <p>Then send:</p>
         <div class="code say-b"><pre>Run the PartyFact (Base) workflow. Factory `&lt;name&gt;`, repo `&lt;owner&gt;/&lt;repo&gt;`, profile `logfood`, tracker `github`.</pre></div>
-        <ul class="dots"><li>Trackers: <code>github</code>, <code>jira</code> or <code>prompt</code></li><li>PR style: ready or draft</li><li>Watch mode: on or off</li></ul></li>
+        <ul class="dots"><li>Trackers: <code>github</code>, <code>jira</code> or <code>prompt</code></li><li>PR style: ready or draft</li><li>Watch mode: on or off</li></ul>
+        <p>For the critic, name <code>PartyFact Critic</code> or <code>PartyFact Critic Parallel</code> instead.</p></li>
       <li data-reveal><h3>First run</h3>
-        <ul class="dots"><li>You answer a short Director interview, once.</li><li>It writes <code>.factory/&lt;name&gt;/FACTORY.md</code> (git-ignored).</li><li>It must pass an Opus READY gate.</li></ul></li>
+        <ul class="dots"><li>You answer a short Director interview, once.</li><li>It writes <code>.factory/&lt;name&gt;/FACTORY.md</code> (git-ignored).</li><li>It must pass an Opus READY gate.</li><li>Critic versions also ask who your target end user is and what would make them adopt it.</li></ul></li>
       <li data-reveal><h3>Steer</h3>
         <ul class="dots">
           <li><code>factory off</code> / <code>factory on</code></li>
@@ -554,7 +556,7 @@ git config user.email "&lt;email&gt;"</pre></div>
       <div class="panel glass" data-reveal>
         <h3>Ask for it</h3>
         <div class="code say-b"><pre>Run the PartyFact Parallel workflow on `&lt;owner&gt;/&lt;repo&gt;` with parallel: 3</pre></div>
-        <p>Or put <code>parallel: 3</code> in <code>FACTORY.md</code>. <code>auto</code> means the cap.</p>
+        <p>Or put <code>parallel: 3</code> in <code>FACTORY.md</code>. <code>auto</code> means the cap. PartyFact Critic Parallel works the same way.</p>
         <p><b>The cap is floor(vCPUs/2).</b> That is 4 on an 8-vCPU Arca.</p>
         <p class="big"><strong data-count="4">4</strong><span>workers at once on an 8-vCPU Arca</span></p>
       </div>
@@ -602,9 +604,9 @@ git config user.email "&lt;email&gt;"</pre></div>
       <div class="faq-item"><h3><button class="faq-q" type="button" id="q1" aria-expanded="true" aria-controls="a1">Which template should I start with?<i aria-hidden="true"></i></button></h3>
         <div class="faq-a" id="a1" role="region" aria-labelledby="q1"><div><div class="in"><p>Base. Switch to Parallel once your repo has several independent items queued. For an end-user check at the end of each run, use the Critic version of either.</p></div></div></div></div>
       <div class="faq-item"><h3><button class="faq-q" type="button" id="q13" aria-expanded="true" aria-controls="a13">What does the product critic do?<i aria-hidden="true"></i></button></h3>
-        <div class="faq-a" id="a13" role="region" aria-labelledby="q13"><div><div class="in"><p>It's in PartyFact Critic and PartyFact Critic Parallel only. At the end of each run, just before the report, an Opus agent plays your target end user and judges the whole product against the tenets you gave in the interview. You get 10 lines at most: a verdict (on track, at risk or off track), then up to 3 shortcomings, up to 3 filed fixes and up to 3 ideas. Fixes are labelled <code>ai-critic</code> and picked up on the next run. It only advises. It never edits specs or plans, reorders your items or blocks a PR. Its rules live in <code>.claude/agents/&lt;name&gt;-critic.md</code>, and you can edit them.</p></div></div></div></div>
+        <div class="faq-a" id="a13" role="region" aria-labelledby="q13"><div><div class="in"><p>It's in PartyFact Critic and PartyFact Critic Parallel only. At the end of each run, just before the report, an Opus agent plays your target end user and judges the whole product against the tenets you gave in the interview. You get 10 lines at most: a verdict (on track, at risk or off track), then up to 3 shortcomings, up to 3 filed fixes and up to 3 ideas. Fixes are labelled <code>ai-critic</code> and picked up on the next run, after your own items. It only advises. It never edits specs or plans, reorders your items or blocks a PR. Its rules live in <code>.claude/agents/&lt;name&gt;-critic.md</code>, and you can edit them.</p></div></div></div></div>
       <div class="faq-item"><h3><button class="faq-q" type="button" id="q2" aria-expanded="true" aria-controls="a2">How do I run three items at once?<i aria-hidden="true"></i></button></h3>
-        <div class="faq-a" id="a2" role="region" aria-labelledby="q2"><div><div class="in"><p>Use PartyFact Parallel and add <code>parallel: 3</code> to the run request, or set it in <code>.factory/&lt;name&gt;/FACTORY.md</code>. <code>auto</code> uses the cap, floor(vCPUs/2), which is 4 on an 8-vCPU Arca.</p></div></div></div></div>
+        <div class="faq-a" id="a2" role="region" aria-labelledby="q2"><div><div class="in"><p>Use PartyFact Parallel (or PartyFact Critic Parallel) and add <code>parallel: 3</code> to the run request, or set it in <code>.factory/&lt;name&gt;/FACTORY.md</code>. <code>auto</code> uses the cap, floor(vCPUs/2), which is 4 on an 8-vCPU Arca.</p></div></div></div></div>
       <div class="faq-item"><h3><button class="faq-q" type="button" id="q3" aria-expanded="true" aria-controls="a3">Why did I get fewer workers than I asked for?<i aria-hidden="true"></i></button></h3>
         <div class="faq-a" id="a3" role="region" aria-labelledby="q3"><div><div class="in"><ul class="dots">
           <li><b>First run:</b> it stays at 1 until <code>AGENTS.md</code>, <code>.gitignore</code> and <code>project-knowhow/README.md</code> are on main.</li>
@@ -614,8 +616,8 @@ git config user.email "&lt;email&gt;"</pre></div>
         <div class="faq-a" id="a4" role="region" aria-labelledby="q4"><div><div class="in"><p>No. It pushes feature branches and opens PRs. You review and merge.</p></div></div></div></div>
       <div class="faq-item"><h3><button class="faq-q" type="button" id="q5" aria-expanded="true" aria-controls="a5">How do I pause it?<i aria-hidden="true"></i></button></h3>
         <div class="faq-a" id="a5" role="region" aria-labelledby="q5"><div><div class="in"><p>Type <code>factory off</code>, and <code>factory on</code> to resume.</p><ul class="dots">
-          <li><b>Base:</b> finishes its current commit, then stops.</li>
-          <li><b>Parallel:</b> stops starting new items; running workers finish theirs.</li></ul></div></div></div></div>
+          <li><b>Base and Critic:</b> finish the current commit, then stop.</li>
+          <li><b>Parallel and Critic Parallel:</b> stop starting new items; running workers finish theirs.</li></ul></div></div></div></div>
       <div class="faq-item"><h3><button class="faq-q" type="button" id="q6" aria-expanded="true" aria-controls="a6">Why can't I see a teammate's workflow in Omnigent?<i aria-hidden="true"></i></button></h3>
         <div class="faq-a" id="a6" role="region" aria-labelledby="q6"><div><div class="in"><p>Workflow sharing is off on isaac.databricks.com. Everyone imports the JSON (<a href="#import">Setup, step 3</a>). If you get <code>name_taken</code>, save it under a new name.</p></div></div></div></div>
       <div class="faq-item"><h3><button class="faq-q" type="button" id="q7" aria-expanded="true" aria-controls="a7">My GitHub account or Databricks' (EMU) account?<i aria-hidden="true"></i></button></h3>
@@ -623,7 +625,7 @@ git config user.email "&lt;email&gt;"</pre></div>
       <div class="faq-item"><h3><button class="faq-q" type="button" id="q8" aria-expanded="true" aria-controls="a8">Superpowers or oh-my-claudecode?<i aria-hidden="true"></i></button></h3>
         <div class="faq-a" id="a8" role="region" aria-labelledby="q8"><div><div class="in"><p>The templates use Superpowers skills, so install it. oh-my-claudecode is optional and would need your own clone of the workflow.</p></div></div></div></div>
       <div class="faq-item"><h3><button class="faq-q" type="button" id="q9" aria-expanded="true" aria-controls="a9">Where does the factory keep its state?<i aria-hidden="true"></i></button></h3>
-        <div class="faq-a" id="a9" role="region" aria-labelledby="q9"><div><div class="in"><p>In <code>.factory/&lt;name&gt;/</code> in your repo: <code>FACTORY.md</code>, <code>state.json</code> and <code>dashboard.html</code>. It's git-ignored and never committed.</p></div></div></div></div>
+        <div class="faq-a" id="a9" role="region" aria-labelledby="q9"><div><div class="in"><p>In <code>.factory/&lt;name&gt;/</code> in your repo: <code>FACTORY.md</code>, <code>state.json</code> and <code>dashboard.html</code>, plus <code>critic.md</code> in the Critic versions. It's git-ignored and never committed. The critic's rules file, <code>.claude/agents/&lt;name&gt;-critic.md</code>, is kept out of git too.</p></div></div></div></div>
       <div class="faq-item"><h3><button class="faq-q" type="button" id="q10" aria-expanded="true" aria-controls="a10">How do I customize it?<i aria-hidden="true"></i></button></h3>
         <div class="faq-a" id="a10" role="region" aria-labelledby="q10"><div><div class="in"><ul class="dots">
           <li>Save a copy under a new name; don't edit the original.</li>
@@ -646,7 +648,7 @@ git config user.email "&lt;email&gt;"</pre></div>
   <nav aria-label="Footer">
     <a href="index.html">Home</a><a href="getting-started.html">Getting started</a><a href="https://github.com/datasciencemonkey/deft">github.com/datasciencemonkey/deft</a>
   </nav>
-  <p class="fine"><span>MIT License</span><span>2026-12-14</span></p>
+  <p class="fine"><span>MIT License</span><span>2026-12-15</span></p>
 </div></footer>
 <script>
 (function(){

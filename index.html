@@ -463,7 +463,7 @@ footer .fine{grid-column:1/-1;max-width:none;display:flex;flex-wrap:wrap;gap:6px
       </svg>
     </div>
     <div class="stats glass" data-hero="6">
-      <div class="stat"><strong data-count="9">9</strong><span>gated steps per work item</span></div>
+      <div class="stat"><strong data-count="9">9</strong><span>gated steps (10 with the critic)</span></div>
       <div class="stat"><strong><small>N&nbsp;=</small><span class="sr">N equals </span><b data-count="4" style="font-weight:inherit">4</b></strong><span>parallel workers on an 8-vCPU Arca</span></div>
       <div class="stat"><strong data-count="4">4</strong><span>factory templates: Base, Parallel and their Critic versions</span></div>
       <div class="stat"><strong>0</strong><span>auto-merges. You review and merge.</span></div>
@@ -511,22 +511,23 @@ footer .fine{grid-column:1/-1;max-width:none;display:flex;flex-wrap:wrap;gap:6px
     <div class="head">
       <p class="eyebrow" data-reveal>Four example factories</p>
       <h2 data-split>Start with Base. Go Parallel when the queue fills.</h2>
+      <p class="lede" data-reveal>Each has a Critic version that adds an end-user check at the end of every run.</p>
     </div>
     <div class="fgrid">
       <article class="fcard paper" data-reveal>
         <div class="top"><span class="badge">Start here</span></div>
         <h3>PartyFact (Base)</h3>
         <p class="pitch">9 gated steps, one item at a time. The safe default.</p>
-        <svg class="glyph" viewBox="0 0 480 92" role="img" aria-labelledby="gB"><title id="gB">One lane of nine steps; steps 5 to 7 are the inner loop.</title>
+        <svg class="glyph" viewBox="0 0 480 92" role="img" aria-labelledby="gB"><title id="gB">One lane of nine steps; steps 4 to 7 are the inner loop.</title>
           <path d="M24 46H456" stroke="#1B3139" stroke-width="2"/>
-          <rect x="222" y="26" width="144" height="40" rx="20" fill="#FFF1EE" stroke="#D42B19" stroke-dasharray="5 4"/>
-          <g fill="#1B3139"><circle cx="24" cy="46" r="7"/><circle cx="78" cy="46" r="7"/><circle cx="132" cy="46" r="7"/><circle cx="186" cy="46" r="7"/><circle cx="402" cy="46" r="7"/><circle cx="456" cy="46" r="7"/></g>
-          <g fill="#FF3621"><circle cx="240" cy="46" r="8"/><circle cx="294" cy="46" r="8"/><circle cx="348" cy="46" r="8"/></g>
+          <rect x="168" y="26" width="198" height="40" rx="20" fill="#FFF1EE" stroke="#D42B19" stroke-dasharray="5 4"/>
+          <g fill="#1B3139"><circle cx="24" cy="46" r="7"/><circle cx="78" cy="46" r="7"/><circle cx="132" cy="46" r="7"/><circle cx="402" cy="46" r="7"/><circle cx="456" cy="46" r="7"/></g>
+          <g fill="#FF3621"><circle cx="186" cy="46" r="8"/><circle cx="240" cy="46" r="8"/><circle cx="294" cy="46" r="8"/><circle cx="348" cy="46" r="8"/></g>
         </svg>
         <dl class="spec">
           <div><dt>Steps</dt><dd>9, each gated</dd></div>
           <div><dt>At once</dt><dd>One work item</dd></div>
-          <div><dt>Inner loop</dt><dd>Steps 5&ndash;7 repeat per work item</dd></div>
+          <div><dt>Inner loop</dt><dd>Steps 4&ndash;7 repeat per work item</dd></div>
           <div><dt>Use it</dt><dd>To start</dd></div>
         </dl>
       </article>
@@ -554,17 +555,18 @@ footer .fine{grid-column:1/-1;max-width:none;display:flex;flex-wrap:wrap;gap:6px
           <p class="pitch">Base or Parallel, plus a product critic at the end of every run. An Opus agent plays your end user and checks the whole product against your tenets.</p>
         <svg class="glyph" viewBox="0 0 480 92" role="img" aria-labelledby="gC"><title id="gC">The same lane of steps, plus a critic step just before the report.</title>
           <path d="M24 56H456" stroke="#1B3139" stroke-width="2"/>
-          <rect x="198" y="36" width="132" height="40" rx="20" fill="#FFF1EE" stroke="#D42B19" stroke-dasharray="5 4"/>
-          <g fill="#1B3139"><circle cx="24" cy="56" r="7"/><circle cx="72" cy="56" r="7"/><circle cx="120" cy="56" r="7"/><circle cx="168" cy="56" r="7"/><circle cx="360" cy="56" r="7"/><circle cx="456" cy="56" r="7"/></g>
-          <g fill="#FF3621"><circle cx="216" cy="56" r="8"/><circle cx="264" cy="56" r="8"/><circle cx="312" cy="56" r="8"/></g>
+          <rect x="150" y="36" width="180" height="40" rx="20" fill="#FFF1EE" stroke="#D42B19" stroke-dasharray="5 4"/>
+          <g fill="#1B3139"><circle cx="24" cy="56" r="7"/><circle cx="72" cy="56" r="7"/><circle cx="120" cy="56" r="7"/><circle cx="360" cy="56" r="7"/><circle cx="456" cy="56" r="7"/></g>
+          <g fill="#FF3621"><circle cx="168" cy="56" r="8"/><circle cx="216" cy="56" r="8"/><circle cx="264" cy="56" r="8"/><circle cx="312" cy="56" r="8"/></g>
           <circle cx="408" cy="56" r="14" fill="#fff" stroke="#FF3621" stroke-width="2.5"/><circle cx="408" cy="56" r="6" fill="#FF3621"/>
           <text x="408" y="22" text-anchor="middle" font-size="12" font-family="DM Mono,monospace" letter-spacing="1" fill="#D42B19">CRITIC</text>
         </svg>
         </div>
         <dl class="spec">
           <div><dt>Steps</dt><dd>10. Step 9 is the critic, just before the report</dd></div>
-          <div><dt>You get</dt><dd>A verdict and at most 10 lines: shortcomings, up to 3 filed fixes, ideas</dd></div>
-          <div><dt>Fixes</dt><dd>Labelled <code>ai-critic</code>, picked up on the next run</dd></div>
+          <div><dt>At once</dt><dd>Critic: one item, like Base. Critic Parallel: like Parallel; the critic runs after all workers finish</dd></div>
+          <div><dt>You get</dt><dd>At most 10 lines: a verdict, then up to 3 shortcomings, 3 filed fixes and 3 ideas</dd></div>
+          <div><dt>Fixes</dt><dd>Labelled <code>ai-critic</code>, picked up on the next run after your own items</dd></div>
           <div><dt>It never</dt><dd>Edits specs, reorders your items or blocks a PR</dd></div>
         </dl>
       </article>
@@ -576,7 +578,7 @@ footer .fine{grid-column:1/-1;max-width:none;display:flex;flex-wrap:wrap;gap:6px
   <div class="wrap">
     <div class="head">
       <p class="eyebrow" data-reveal>How it works</p>
-      <h2 data-split>One Director. Nine gated steps.</h2>
+      <h2 data-split>One Director. Nine gated steps, ten with the critic.</h2>
       <p class="lede" data-reveal>You connect through Omnigent to your Arca. The Director, a Claude Code session with Superpowers, works in git worktrees and opens GitHub PRs you merge.</p>
     </div>
     <div class="how">
@@ -601,30 +603,31 @@ footer .fine{grid-column:1/-1;max-width:none;display:flex;flex-wrap:wrap;gap:6px
         </svg>
       </div>
       <div class="panel glass pipeline arch" data-reveal>
-        <h3>PartyFact (Base): <span data-count="9">9</span> steps</h3>
-        <svg viewBox="0 0 400 556" role="img" aria-labelledby="pipeT" data-draw>
-          <title id="pipeT">Nine gated steps in order: 1 Preflight + init, 2 Interview + Opus READY gate, 3 Harness + queue work items, 4 Design spec + TDD plan, 5 Build: TDD in worktree + CUJ, 6 Capture learnings, 7 Final review + open PR, 8 Expert panel (optional), 9 Report results. Steps 5 to 7 form an inner loop that repeats per work item.</title>
-          <g class="node"><rect x="32" y="232" width="364" height="200" rx="14" fill="rgba(255,54,33,.06)" stroke="#FF3621" stroke-width="1.5" stroke-dasharray="6 4"/>
-            <text x="46" y="256" font-size="11.5" font-weight="500" font-family="DM Mono,monospace" letter-spacing="1.6" fill="#FF8A78">INNER LOOP</text>
-            <text x="150" y="256" font-size="13" fill="#A6B8BE">steps 5&#8211;7 repeat per work item</text></g>
+        <h3>PartyFact (Base): <span data-count="9">9</span> steps &middot; Critic versions: 10</h3>
+        <svg viewBox="0 0 400 612" role="img" aria-labelledby="pipeT" data-draw>
+          <title id="pipeT">PartyFact (Base) has nine gated steps: 1 Preflight + init, 2 Interview + Opus READY gate, 3 Harness + queue work items, 4 Design spec + TDD plan, 5 Build: TDD in worktree + CUJ, 6 Capture learnings, 7 Final review + open PR, 8 Expert panel (optional), 9 Report results. Steps 4 to 7 form an inner loop that repeats per work item. The Critic versions add a product critic just before the report, for ten steps.</title>
+          <g class="node"><rect x="32" y="178" width="364" height="256" rx="14" fill="rgba(255,54,33,.06)" stroke="#FF3621" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <text x="46" y="202" font-size="11.5" font-weight="500" font-family="DM Mono,monospace" letter-spacing="1.6" fill="#FF8A78">INNER LOOP</text>
+            <text x="150" y="202" font-size="13" fill="#A6B8BE">steps 4&#8211;7 repeat per work item</text></g>
           <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <path class="draw" d="M18 30V526" stroke="rgba(166,184,190,.55)" stroke-width="2"/>
-            <path class="draw" d="M18 292V400" stroke="#FF3621" stroke-width="3"/>
-            <path class="draw" d="M350 400H376V292H358" stroke="#FF3621" stroke-width="2.5"/>
+            <path class="draw" d="M18 30V582" stroke="rgba(166,184,190,.55)" stroke-width="2"/>
+            <path class="draw" d="M18 238V400" stroke="#FF3621" stroke-width="3"/>
+            <path class="draw" d="M350 400H376V238H358" stroke="#FF3621" stroke-width="2.5"/>
           </g>
-          <path class="dot" d="M360 285l-10 7 10 7z" fill="#FF3621"/>
-          <circle class="dot" cx="18" cy="30" r="4.5" fill="#A6B8BE"/><circle class="dot" cx="18" cy="84" r="4.5" fill="#A6B8BE"/><circle class="dot" cx="18" cy="138" r="4.5" fill="#A6B8BE"/><circle class="dot" cx="18" cy="192" r="4.5" fill="#A6B8BE"/><circle class="dot" cx="18" cy="292" r="5.5" fill="#FF3621"/><circle class="dot" cx="18" cy="346" r="5.5" fill="#FF3621"/><circle class="dot" cx="18" cy="400" r="5.5" fill="#FF3621"/><circle class="dot" cx="18" cy="472" r="4.5" fill="#A6B8BE"/><circle class="dot" cx="18" cy="526" r="4.5" fill="#A6B8BE"/>
+          <path class="dot" d="M360 231l-10 7 10 7z" fill="#FF3621"/>
+          <circle class="dot" cx="18" cy="30" r="4.5" fill="#A6B8BE"/><circle class="dot" cx="18" cy="84" r="4.5" fill="#A6B8BE"/><circle class="dot" cx="18" cy="138" r="4.5" fill="#A6B8BE"/><circle class="dot" cx="18" cy="238" r="5.5" fill="#FF3621"/><circle class="dot" cx="18" cy="292" r="5.5" fill="#FF3621"/><circle class="dot" cx="18" cy="346" r="5.5" fill="#FF3621"/><circle class="dot" cx="18" cy="400" r="5.5" fill="#FF3621"/><circle class="dot" cx="18" cy="474" r="4.5" fill="#A6B8BE"/><circle class="dot" cx="18" cy="528" r="4.5" fill="#FF8A78"/><circle class="dot" cx="18" cy="582" r="4.5" fill="#A6B8BE"/>
           <g class="node"><rect x="40" y="8" width="352" height="44" rx="11" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.14)"/><rect x="48" y="16" width="28" height="28" rx="8" fill="rgba(255,255,255,.1)"/><text x="62" y="35" text-anchor="middle" font-size="14" font-weight="500" font-family="DM Mono,monospace" fill="#fff">1</text><text x="88" y="36" font-size="16" font-weight="500" fill="#fff">Preflight + init</text></g>
           <g class="node"><rect x="40" y="62" width="352" height="44" rx="11" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.14)"/><rect x="48" y="70" width="28" height="28" rx="8" fill="rgba(255,255,255,.1)"/><text x="62" y="89" text-anchor="middle" font-size="14" font-weight="500" font-family="DM Mono,monospace" fill="#fff">2</text><text x="88" y="90" font-size="16" font-weight="500" fill="#fff">Interview + Opus READY gate</text></g>
           <g class="node"><rect x="40" y="116" width="352" height="44" rx="11" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.14)"/><rect x="48" y="124" width="28" height="28" rx="8" fill="rgba(255,255,255,.1)"/><text x="62" y="143" text-anchor="middle" font-size="14" font-weight="500" font-family="DM Mono,monospace" fill="#fff">3</text><text x="88" y="144" font-size="16" font-weight="500" fill="#fff">Harness + queue work items</text></g>
-          <g class="node"><rect x="40" y="170" width="352" height="44" rx="11" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.14)"/><rect x="48" y="178" width="28" height="28" rx="8" fill="rgba(255,255,255,.1)"/><text x="62" y="197" text-anchor="middle" font-size="14" font-weight="500" font-family="DM Mono,monospace" fill="#fff">4</text><text x="88" y="198" font-size="16" font-weight="500" fill="#fff">Design spec + TDD plan</text></g>
+          <g class="node"><rect x="44" y="216" width="306" height="44" rx="11" fill="rgba(255,54,33,.16)" stroke="rgba(255,54,33,.5)"/><rect x="52" y="224" width="28" height="28" rx="8" fill="#FF3621"/><text x="66" y="243" text-anchor="middle" font-size="14" font-weight="500" font-family="DM Mono,monospace" fill="#160503">4</text><text x="92" y="244" font-size="16" font-weight="500" fill="#fff">Design spec + TDD plan</text></g>
           <g class="node"><rect x="44" y="270" width="306" height="44" rx="11" fill="rgba(255,54,33,.16)" stroke="rgba(255,54,33,.5)"/><rect x="52" y="278" width="28" height="28" rx="8" fill="#FF3621"/><text x="66" y="297" text-anchor="middle" font-size="14" font-weight="500" font-family="DM Mono,monospace" fill="#160503">5</text><text x="92" y="298" font-size="16" font-weight="500" fill="#fff">Build: TDD in worktree + CUJ</text></g>
           <g class="node"><rect x="44" y="324" width="306" height="44" rx="11" fill="rgba(255,54,33,.16)" stroke="rgba(255,54,33,.5)"/><rect x="52" y="332" width="28" height="28" rx="8" fill="#FF3621"/><text x="66" y="351" text-anchor="middle" font-size="14" font-weight="500" font-family="DM Mono,monospace" fill="#160503">6</text><text x="92" y="352" font-size="16" font-weight="500" fill="#fff">Capture learnings</text></g>
           <g class="node"><rect x="44" y="378" width="306" height="44" rx="11" fill="rgba(255,54,33,.16)" stroke="rgba(255,54,33,.5)"/><rect x="52" y="386" width="28" height="28" rx="8" fill="#FF3621"/><text x="66" y="405" text-anchor="middle" font-size="14" font-weight="500" font-family="DM Mono,monospace" fill="#160503">7</text><text x="92" y="406" font-size="16" font-weight="500" fill="#fff">Final review + open PR</text></g>
-          <g class="node"><rect x="40" y="450" width="352" height="44" rx="11" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.14)" stroke-dasharray="5 4"/><rect x="48" y="458" width="28" height="28" rx="8" fill="rgba(255,255,255,.1)"/><text x="62" y="477" text-anchor="middle" font-size="14" font-weight="500" font-family="DM Mono,monospace" fill="#fff">8</text><text x="88" y="478" font-size="16" font-weight="500" fill="#A6B8BE">Expert panel (optional)</text></g>
-          <g class="node"><rect x="40" y="504" width="352" height="44" rx="11" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.14)"/><rect x="48" y="512" width="28" height="28" rx="8" fill="rgba(255,255,255,.1)"/><text x="62" y="531" text-anchor="middle" font-size="14" font-weight="500" font-family="DM Mono,monospace" fill="#fff">9</text><text x="88" y="532" font-size="16" font-weight="500" fill="#fff">Report results</text></g>
-          <circle class="fdot" r="4" fill="#FFE2DA" style="offset-path:path('M18 30V526');--t:5s"/>
-          <circle class="fdot" r="4" fill="#FFE2DA" style="offset-path:path('M350 400H376V292H358');--t:1.8s"/>
+          <g class="node"><rect x="40" y="452" width="352" height="44" rx="11" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.14)" stroke-dasharray="5 4"/><rect x="48" y="460" width="28" height="28" rx="8" fill="rgba(255,255,255,.1)"/><text x="62" y="479" text-anchor="middle" font-size="14" font-weight="500" font-family="DM Mono,monospace" fill="#fff">8</text><text x="88" y="480" font-size="16" font-weight="500" fill="#A6B8BE">Expert panel (optional)</text></g>
+          <g class="node"><rect x="40" y="506" width="352" height="44" rx="11" fill="rgba(255,54,33,.08)" stroke="rgba(255,54,33,.6)" stroke-dasharray="5 4"/><rect x="48" y="514" width="28" height="28" rx="8" fill="none" stroke="#FF8A78" stroke-width="1.5"/><text x="62" y="533" text-anchor="middle" font-size="15" font-weight="500" font-family="DM Mono,monospace" fill="#FF8A78">+</text><text x="88" y="534" font-size="16" font-weight="500" fill="#fff">Product critic<tspan dx="10" font-size="11.5" font-family="DM Mono,monospace" letter-spacing="1.2" fill="#FF8A78">CRITIC VERSIONS</tspan></text></g>
+          <g class="node"><rect x="40" y="560" width="352" height="44" rx="11" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.14)"/><rect x="48" y="568" width="28" height="28" rx="8" fill="rgba(255,255,255,.1)"/><text x="62" y="587" text-anchor="middle" font-size="14" font-weight="500" font-family="DM Mono,monospace" fill="#fff">9</text><text x="88" y="588" font-size="16" font-weight="500" fill="#fff">Report results</text></g>
+          <circle class="fdot" r="4" fill="#FFE2DA" style="offset-path:path('M18 30V582');--t:5s"/>
+          <circle class="fdot" r="4" fill="#FFE2DA" style="offset-path:path('M350 400H376V238H358');--t:1.8s"/>
         </svg>
       </div>
     </div>
@@ -660,7 +663,7 @@ footer .fine{grid-column:1/-1;max-width:none;display:flex;flex-wrap:wrap;gap:6px
         <path d="M0 50C55 50 45 200 100 200"/><path d="M0 150C55 150 45 200 100 200"/><path d="M0 250C55 250 45 200 100 200"/><path d="M0 350C55 350 45 200 100 200"/>
         <path class="flow" d="M0 50C55 50 45 200 100 200"/><path class="flow" d="M0 150C55 150 45 200 100 200"/><path class="flow" d="M0 250C55 250 45 200 100 200"/><path class="flow" d="M0 350C55 350 45 200 100 200"/>
       </svg>
-      <div class="fo-node fo-merge glass"><b>Director merges lanes back</b><span>only writer of state; refills free slots</span><hr><b>Steps 8&ndash;9</b><span>expert panel, report</span></div>
+      <div class="fo-node fo-merge glass"><b>Director merges lanes back</b><span>only writer of state; refills free slots</span><hr><b>Steps 8&ndash;9</b><span>expert panel, report (Critic Parallel: critic, then report)</span></div>
     </div>
   </div>
 </section>
@@ -724,7 +727,7 @@ footer .fine{grid-column:1/-1;max-width:none;display:flex;flex-wrap:wrap;gap:6px
   <nav aria-label="Footer">
     <a href="index.html">Home</a><a href="getting-started.html">Getting started</a><a href="https://github.com/datasciencemonkey/deft">github.com/datasciencemonkey/deft</a>
   </nav>
-  <p class="fine"><span>MIT License</span><span>2026-12-14</span></p>
+  <p class="fine"><span>MIT License</span><span>2026-12-15</span></p>
 </div></footer>
 <script>
 (function(){
