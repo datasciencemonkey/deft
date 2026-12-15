@@ -5,7 +5,7 @@ DEFT has four PartyFact [Omnigent](https://isaac.databricks.com) workflow templa
 | File | What it is |
 |---|---|
 | [`index.html`](https://datasciencemonkey.github.io/deft/) | The homepage ([open it](https://datasciencemonkey.github.io/deft/)): what DEFT adds and what each factory is good for. |
-| [`getting-started.html`](https://datasciencemonkey.github.io/deft/getting-started.html) | The guide ([read it online](https://datasciencemonkey.github.io/deft/getting-started.html)): installs, setup, running and cloning, with diagrams. |
+| [`getting-started.html`](https://datasciencemonkey.github.io/deft/getting-started.html) | The guide ([read it online](https://datasciencemonkey.github.io/deft/getting-started.html)): installs, setup, running and cloning. |
 | [`workflows/partyfact-base.workflow.json`](workflows/partyfact-base.workflow.json) | PartyFact (Base): 9 gated steps, one item at a time. |
 | [`workflows/partyfact-parallel.workflow.json`](workflows/partyfact-parallel.workflow.json) | PartyFact Parallel: the same steps, but build → PR runs for up to floor(vCPUs/2) items at once. |
 | [`workflows/partyfact-critic.workflow.json`](workflows/partyfact-critic.workflow.json) | PartyFact Critic: Base plus a product critic at the end of each run (step 9, before the report). |
@@ -32,10 +32,10 @@ Your own long-running dev VM in the cloud. Think of it as a workstation that sta
 Base. Move to Parallel once you have several independent items queued. For an end-user check at the end of each run, use the Critic version of either.
 
 **What does the product critic do?**
-It's in PartyFact Critic and PartyFact Critic Parallel only. At the end of each run, just before the report, an Opus agent plays your target end user and judges the whole product against the tenets you gave in the interview. You get 10 lines at most: a verdict (on track, at risk or off track), then up to 3 shortcomings, up to 3 filed fixes and up to 3 ideas. Fixes are labelled `ai-critic` and picked up on the next run. It only advises. It never edits specs or plans, reorders your items or blocks a PR. Its rules live in `.claude/agents/<name>-critic.md`, and you can edit them.
+It's in PartyFact Critic and PartyFact Critic Parallel only. At the end of each run, just before the report, an Opus agent plays your target end user and judges the whole product against the tenets you gave in the interview. You get 10 lines at most: a verdict (on track, at risk or off track), then up to 3 shortcomings, up to 3 filed fixes and up to 3 ideas. Fixes are labelled `ai-critic` and picked up on the next run, after your own items. It only advises. It never edits specs or plans, reorders your items or blocks a PR. Its rules live in `.claude/agents/<name>-critic.md`, and you can edit them.
 
 **How do I run three items at once?**
-Use Parallel and add `parallel: 3` to the run request, or put it in `.factory/<name>/FACTORY.md`. `auto` uses the cap, floor(vCPUs/2), which is 4 on an 8-vCPU VM.
+Use Parallel (or Critic Parallel) and add `parallel: 3` to the run request, or put it in `.factory/<name>/FACTORY.md`. `auto` uses the cap, floor(vCPUs/2), which is 4 on an 8-vCPU VM.
 
 **Why did I get fewer workers than I asked for?**
 Usually one of these:
@@ -47,7 +47,7 @@ Usually one of these:
 No. It pushes feature branches and opens PRs.
 
 **How do I pause it?**
-Type `factory off`, and `factory on` to resume. Base finishes its current commit, then stops. Parallel stops starting new items; running workers finish theirs.
+Type `factory off`, and `factory on` to resume. Base and Critic finish the current commit, then stop. Parallel and Critic Parallel stop starting new items; running workers finish theirs.
 
 **Why can't I see a teammate's workflow in Omnigent?**
 Workflow sharing is off on `<xxxxx>.databricks.com`, so everyone imports the JSON (Quick start, step 2). If you get `name_taken`, save it under a new name.
@@ -59,7 +59,7 @@ Either, per repo. On a VM, plain `github.com` is always your EMU `_data` account
 The templates use Superpowers skills, so install it. oh-my-claudecode is optional and needs your own clone of the workflow.
 
 **Where does the factory keep its state?**
-In `.factory/<name>/` in your repo: `FACTORY.md`, `state.json` and `dashboard.html`. It's git-ignored and never committed.
+In `.factory/<name>/` in your repo: `FACTORY.md`, `state.json` and `dashboard.html`, plus `critic.md` in the Critic versions. It's git-ignored and never committed. The critic's rules file, `.claude/agents/<name>-critic.md`, is kept out of git too.
 
 **How do I customize it?**
 Save a copy under a new name instead of editing the original. Keep the step ids, and add steps with `depends_on`. Put project-specific rules in `FACTORY.md`, not the workflow. Limits: description ≤ 2,000 characters, ≤ 100 steps.
