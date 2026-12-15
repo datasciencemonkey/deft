@@ -1,5 +1,7 @@
 {
   "_export": {
+    "source_server": "https://isaac.databricks.com/api/2.0/omnigent",
+    "exported_at": "2026-12-15",
     "based_on": "PartyFact (Base), plus one new step (product_critic) before report_results; other step ids unchanged.",
     "review": "Independent Opus check: VERY CONFIDENT (2026-12-15) for the end-of-run critic, with its watch-mode skip and filing fix applied verbatim.",
     "how_to_import": "See getting-started.html: in an Omnigent session, save this file's name, description and steps verbatim with sys_workflow_save."
