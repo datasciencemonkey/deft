@@ -1,6 +1,6 @@
 # DEFT: Databricks Enterprise Factory Templates
 
-DEFT has two PartyFact [Omnigent](https://isaac.databricks.com) workflow templates for running an AI software factory with Claude Code on your VM. A Director session plans each work item, builds it with strict TDD in its own git worktree, checks it in the running app, and opens a PR. It never auto-merges.
+DEFT has four PartyFact [Omnigent](https://isaac.databricks.com) workflow templates for running an AI software factory with Claude Code on your VM. A Director session plans each work item, builds it with strict TDD in its own git worktree, checks it in the running app, and opens a PR. It never auto-merges.
 
 | File | What it is |
 |---|---|
@@ -8,14 +8,16 @@ DEFT has two PartyFact [Omnigent](https://isaac.databricks.com) workflow templat
 | [`getting-started.html`](https://datasciencemonkey.github.io/deft/getting-started.html) | The guide ([read it online](https://datasciencemonkey.github.io/deft/getting-started.html)): installs, setup, running and cloning, with diagrams. |
 | [`workflows/partyfact-base.workflow.json`](workflows/partyfact-base.workflow.json) | PartyFact (Base): 9 gated steps, one item at a time. |
 | [`workflows/partyfact-parallel.workflow.json`](workflows/partyfact-parallel.workflow.json) | PartyFact Parallel: the same steps, but build → PR runs for up to floor(vCPUs/2) items at once. |
+| [`workflows/partyfact-critic.workflow.json`](workflows/partyfact-critic.workflow.json) | PartyFact Critic: Base plus a product critic at the end of each run (step 9, before the report). |
+| [`workflows/partyfact-critic-parallel.workflow.json`](workflows/partyfact-critic-parallel.workflow.json) | PartyFact Critic Parallel: Parallel plus the same end-of-run product critic. |
 
 ## Quick start
 
 1. Install the Omnigent host (`isaac omni start`), the Superpowers plugin (`/plugin install superpowers@anthropic-plugin-directory`), Databricks CLI ≥ 1.31.0, and the GitHub CLI (`gh auth login`).
-2. Import both templates. In an Omnigent session (`isaac omni claude`), send:
+2. Import the templates you want. In an Omnigent session (`isaac omni claude`), send:
    > Read `workflows/partyfact-base.workflow.json` and save it as my workflow with `sys_workflow_save`, using its name, description and steps verbatim. Don't run it.
 
-   Then do the same for `partyfact-parallel.workflow.json`.
+   Then do the same for any other file in `workflows/`.
 3. Run it from your repo:
    > Run the PartyFact (Base) workflow. Factory `<name>`, repo `<owner>/<repo>`, profile `<profile>`, tracker `github`.
 
@@ -27,7 +29,10 @@ The [getting-started guide](https://datasciencemonkey.github.io/deft/getting-sta
 Your own long-running dev VM in the cloud. Think of it as a workstation that stays up between sessions: your repos, CLI logins and Claude Code live there, and the factory's Director runs on it. It stops after 60 minutes idle (run `vm extend` on your Mac to keep it up), and an instance lasts at most 7 days. disposable VMs are the disposable, on-demand version.
 
 **Which template should I start with?**
-Base. Move to Parallel once you have several independent items queued.
+Base. Move to Parallel once you have several independent items queued. For an end-user check at the end of each run, use the Critic version of either.
+
+**What does the product critic do?**
+It's in PartyFact Critic and PartyFact Critic Parallel only. At the end of each run, just before the report, an Opus agent plays your target end user and judges the whole product against the tenets you gave in the interview. You get 10 lines at most: a verdict (on track, at risk or off track), then up to 3 shortcomings, up to 3 filed fixes and up to 3 ideas. Fixes are labelled `ai-critic` and picked up on the next run. It only advises. It never edits specs or plans, reorders your items or blocks a PR. Its rules live in `.claude/agents/<name>-critic.md`, and you can edit them.
 
 **How do I run three items at once?**
 Use Parallel and add `parallel: 3` to the run request, or put it in `.factory/<name>/FACTORY.md`. `auto` uses the cap, floor(vCPUs/2), which is 4 on an 8-vCPU VM.

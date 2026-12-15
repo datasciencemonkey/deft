@@ -416,7 +416,7 @@ footer .fine{grid-column:1/-1;max-width:none;display:flex;flex-wrap:wrap;gap:6px
   <div class="wrap">
     <p class="eyebrow" data-hero="1">Getting started</p>
     <h1 data-hero="2">Set up your <em>first factory.</em></h1>
-    <p class="lede" data-hero="3">Two Omnigent workflow templates for Claude Code on your VM. The Director plans, builds with strict TDD in isolated git worktrees, verifies in the real running app, and opens PRs. It never auto-merges.</p>
+    <p class="lede" data-hero="3">Four Omnigent workflow templates for Claude Code on your VM. The Director plans, builds with strict TDD in isolated git worktrees, verifies in the real running app, and opens PRs. It never auto-merges.</p>
     <nav class="jump" aria-label="On this page" data-hero="4">
       <a class="glass" href="#installs"><small>1</small>Mandatory installs</a>
       <a class="glass" href="#setup"><small>2</small>Setup</a>
@@ -519,12 +519,12 @@ git config user.email "&lt;email&gt;"</pre></div>
         <p>Run on your <b>Mac</b>:</p>
         <div class="code"><pre>vm extend workweek</pre></div>
         <p>Or <code>overnight</code>. VMs stop after 60 minutes idle. An instance lives at most 7 days.</p></li>
-      <li data-reveal id="import"><h3>Import both templates into Omnigent</h3>
+      <li data-reveal id="import"><h3>Import the templates into Omnigent</h3>
         <p>Sharing is off on isaac.databricks.com, so each person imports. Open any Omnigent session:</p>
         <div class="code"><pre>isaac omni claude</pre></div>
         <p>Send:</p>
         <div class="code say-b"><pre>Read `workflows/partyfact-base.workflow.json` from this kit and save it as my workflow with `sys_workflow_save`, using its name, description and steps verbatim. Don't run it.</pre></div>
-        <p>Repeat for <code>partyfact-parallel.workflow.json</code>. On <code>name_taken</code>, save under a new name.</p></li>
+        <p>Repeat for any other template you want: <code>partyfact-parallel</code>, <code>partyfact-critic</code> or <code>partyfact-critic-parallel</code> (each a <code>.workflow.json</code> in <code>workflows/</code>). On <code>name_taken</code>, save under a new name.</p></li>
       <li data-reveal><h3>Run it</h3>
         <div class="code"><pre>cd ~/src/&lt;repo&gt; &amp;&amp; isaac omni claude</pre></div>
         <p>Then send:</p>
@@ -594,13 +594,15 @@ git config user.email "&lt;email&gt;"</pre></div>
     <div class="head">
       <p class="eyebrow" data-reveal>FAQ</p>
       <h2 data-split>Questions, answered.</h2>
-      <p class="lede" data-reveal>Thirteen short answers.</p>
+      <p class="lede" data-reveal>Fourteen short answers.</p>
     </div>
     <div class="faq" data-reveal>
       <div class="faq-item"><h3><button class="faq-q" type="button" id="q0" aria-expanded="true" aria-controls="a0">What is a VM?<i aria-hidden="true"></i></button></h3>
         <div class="faq-a" id="a0" role="region" aria-labelledby="q0"><div><div class="in"><p>Your own long-running dev VM in the cloud. Think of it as a workstation that stays up between sessions: your repos, CLI logins and Claude Code live there, and the factory's Director runs on it. It stops after 60 minutes idle (run <code>vm extend</code> on your Mac to keep it up), and an instance lasts at most 7 days. disposable VMs are the disposable, on-demand version.</p></div></div></div></div>
       <div class="faq-item"><h3><button class="faq-q" type="button" id="q1" aria-expanded="true" aria-controls="a1">Which template should I start with?<i aria-hidden="true"></i></button></h3>
-        <div class="faq-a" id="a1" role="region" aria-labelledby="q1"><div><div class="in"><p>Base. Switch to Parallel once your repo has several independent items queued.</p></div></div></div></div>
+        <div class="faq-a" id="a1" role="region" aria-labelledby="q1"><div><div class="in"><p>Base. Switch to Parallel once your repo has several independent items queued. For an end-user check at the end of each run, use the Critic version of either.</p></div></div></div></div>
+      <div class="faq-item"><h3><button class="faq-q" type="button" id="q13" aria-expanded="true" aria-controls="a13">What does the product critic do?<i aria-hidden="true"></i></button></h3>
+        <div class="faq-a" id="a13" role="region" aria-labelledby="q13"><div><div class="in"><p>It's in PartyFact Critic and PartyFact Critic Parallel only. At the end of each run, just before the report, an Opus agent plays your target end user and judges the whole product against the tenets you gave in the interview. You get 10 lines at most: a verdict (on track, at risk or off track), then up to 3 shortcomings, up to 3 filed fixes and up to 3 ideas. Fixes are labelled <code>ai-critic</code> and picked up on the next run. It only advises. It never edits specs or plans, reorders your items or blocks a PR. Its rules live in <code>.claude/agents/&lt;name&gt;-critic.md</code>, and you can edit them.</p></div></div></div></div>
       <div class="faq-item"><h3><button class="faq-q" type="button" id="q2" aria-expanded="true" aria-controls="a2">How do I run three items at once?<i aria-hidden="true"></i></button></h3>
         <div class="faq-a" id="a2" role="region" aria-labelledby="q2"><div><div class="in"><p>Use PartyFact Parallel and add <code>parallel: 3</code> to the run request, or set it in <code>.factory/&lt;name&gt;/FACTORY.md</code>. <code>auto</code> uses the cap, floor(vCPUs/2), which is 4 on an 8-vCPU VM.</p></div></div></div></div>
       <div class="faq-item"><h3><button class="faq-q" type="button" id="q3" aria-expanded="true" aria-controls="a3">Why did I get fewer workers than I asked for?<i aria-hidden="true"></i></button></h3>
@@ -639,7 +641,7 @@ git config user.email "&lt;email&gt;"</pre></div>
 <footer><div class="wrap">
   <div>
     <a class="brand" href="index.html">databricks<span>DEFT</span></a>
-    <p>Databricks Enterprise Factory Templates. Two files: <code>workflows/partyfact-base.workflow.json</code>, <code>workflows/partyfact-parallel.workflow.json</code>.</p>
+    <p>Databricks Enterprise Factory Templates. Four workflows in <code>workflows/</code>: Base, Parallel, Critic and Critic Parallel.</p>
   </div>
   <nav aria-label="Footer">
     <a href="index.html">Home</a><a href="getting-started.html">Getting started</a><a href="https://github.com/datasciencemonkey/deft">github.com/datasciencemonkey/deft</a>
