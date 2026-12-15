@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DEFT: Databricks Enterprise Factory Templates</title>
-<meta name="description" content="Two Omnigent workflow templates for running AI software factories with Claude Code on your Arca. Work items go in, reviewed PRs come out. It never auto-merges.">
+<meta name="description" content="Four Omnigent workflow templates for running AI software factories with Claude Code on your Arca. Work items go in, reviewed PRs come out. It never auto-merges.">
 <meta name="theme-color" content="#071216">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF3621'/%3E%3Cpath d='M8 16h5c4 0 3-6 7-6h4M13 16c4 0 3 6 7 6h4' fill='none' stroke='%23160503' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -220,7 +220,11 @@ h3{font-size:20px;line-height:1.25;letter-spacing:-.015em;font-weight:600}
 .fcard.par .spec dt{color:var(--d-muted)}
 .spec dd{margin:0}
 .fcard.par code{background:rgba(255,255,255,.1);color:#fff}
-@media(max-width:860px){.fgrid{grid-template-columns:1fr}.fcard{padding:24px}.spec div{grid-template-columns:1fr;gap:2px}}
+.fcard.crit{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;column-gap:44px;align-items:end;background:linear-gradient(115deg,#FFF1EE,#fff 58%);border-color:rgba(212,43,25,.35)}
+.fcard.crit .glyph{max-width:520px;margin-bottom:0}
+.fcard.crit h3 .plus{color:var(--lava-d);font-weight:500}
+.fcard.crit .spec{margin-top:0}
+@media(max-width:860px){.fcard.crit{grid-template-columns:1fr}.fcard.crit .spec{margin-top:22px}.fgrid{grid-template-columns:1fr}.fcard{padding:24px}.spec div{grid-template-columns:1fr;gap:2px}}
 
 /* ---------- how it works ---------- */
 .how{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:stretch}
@@ -418,7 +422,7 @@ footer .fine{grid-column:1/-1;max-width:none;display:flex;flex-wrap:wrap;gap:6px
     <div class="hero-copy">
       <p class="chip-top" data-hero="1"><b>DEFT</b>Databricks Enterprise Factory Templates</p>
       <h1><span class="ln"><span>Run AI software factories</span></span> <span class="ln"><span><em>on Databricks.</em></span></span></h1>
-      <p class="hero-sub" data-hero="3">Two Omnigent workflow templates for Claude Code on your Arca. Work items go in. <b>Reviewed PRs come out.</b> It never auto-merges.</p>
+      <p class="hero-sub" data-hero="3">Four Omnigent workflow templates for Claude Code on your Arca. Work items go in. <b>Reviewed PRs come out.</b> It never auto-merges.</p>
       <div class="cta-row" data-hero="4">
         <a class="btn btn-lava magnetic" href="getting-started.html">Get started <svg class="arr" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="btn btn-ghost magnetic" href="https://github.com/datasciencemonkey/deft"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> View on GitHub</a>
@@ -461,7 +465,7 @@ footer .fine{grid-column:1/-1;max-width:none;display:flex;flex-wrap:wrap;gap:6px
     <div class="stats glass" data-hero="6">
       <div class="stat"><strong data-count="9">9</strong><span>gated steps per work item</span></div>
       <div class="stat"><strong><small>N&nbsp;=</small><span class="sr">N equals </span><b data-count="4" style="font-weight:inherit">4</b></strong><span>parallel workers on an 8-vCPU Arca</span></div>
-      <div class="stat"><strong data-count="2">2</strong><span>factory templates: Base and Parallel</span></div>
+      <div class="stat"><strong data-count="4">4</strong><span>factory templates: Base, Parallel and their Critic versions</span></div>
       <div class="stat"><strong>0</strong><span>auto-merges. You review and merge.</span></div>
     </div>
   </div>
@@ -505,7 +509,7 @@ footer .fine{grid-column:1/-1;max-width:none;display:flex;flex-wrap:wrap;gap:6px
 <section id="factories" class="lift oat">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow" data-reveal>Two example factories</p>
+      <p class="eyebrow" data-reveal>Four example factories</p>
       <h2 data-split>Start with Base. Go Parallel when the queue fills.</h2>
     </div>
     <div class="fgrid">
@@ -541,6 +545,27 @@ footer .fine{grid-column:1/-1;max-width:none;display:flex;flex-wrap:wrap;gap:6px
           <div><dt>At once</dt><dd>Steps 5&ndash;7 (build &rarr; learnings &rarr; PR) for up to floor(vCPUs/2) independent items, each in its own worktree</dd></div>
           <div><dt>Say</dt><dd><code>parallel: 3</code></dd></div>
           <div><dt>Default</dt><dd><code>parallel: 1</code> behaves exactly like Base</dd></div>
+        </dl>
+      </article>
+      <article class="fcard paper crit" data-reveal>
+        <div class="crit-l">
+          <div class="top"><span class="badge hot">Add a critic</span></div>
+          <h3>PartyFact Critic <span class="plus">+ Critic Parallel</span></h3>
+          <p class="pitch">Base or Parallel, plus a product critic at the end of every run. An Opus agent plays your end user and checks the whole product against your tenets.</p>
+        <svg class="glyph" viewBox="0 0 480 92" role="img" aria-labelledby="gC"><title id="gC">The same lane of steps, plus a critic step just before the report.</title>
+          <path d="M24 56H456" stroke="#1B3139" stroke-width="2"/>
+          <rect x="198" y="36" width="132" height="40" rx="20" fill="#FFF1EE" stroke="#D42B19" stroke-dasharray="5 4"/>
+          <g fill="#1B3139"><circle cx="24" cy="56" r="7"/><circle cx="72" cy="56" r="7"/><circle cx="120" cy="56" r="7"/><circle cx="168" cy="56" r="7"/><circle cx="360" cy="56" r="7"/><circle cx="456" cy="56" r="7"/></g>
+          <g fill="#FF3621"><circle cx="216" cy="56" r="8"/><circle cx="264" cy="56" r="8"/><circle cx="312" cy="56" r="8"/></g>
+          <circle cx="408" cy="56" r="14" fill="#fff" stroke="#FF3621" stroke-width="2.5"/><circle cx="408" cy="56" r="6" fill="#FF3621"/>
+          <text x="408" y="22" text-anchor="middle" font-size="12" font-family="DM Mono,monospace" letter-spacing="1" fill="#D42B19">CRITIC</text>
+        </svg>
+        </div>
+        <dl class="spec">
+          <div><dt>Steps</dt><dd>10. Step 9 is the critic, just before the report</dd></div>
+          <div><dt>You get</dt><dd>A verdict and at most 10 lines: shortcomings, up to 3 filed fixes, ideas</dd></div>
+          <div><dt>Fixes</dt><dd>Labelled <code>ai-critic</code>, picked up on the next run</dd></div>
+          <div><dt>It never</dt><dd>Edits specs, reorders your items or blocks a PR</dd></div>
         </dl>
       </article>
     </div>
@@ -694,7 +719,7 @@ footer .fine{grid-column:1/-1;max-width:none;display:flex;flex-wrap:wrap;gap:6px
 <footer><div class="wrap">
   <div>
     <a class="brand" href="index.html">databricks<span>DEFT</span></a>
-    <p>Databricks Enterprise Factory Templates. Two files: <code>workflows/partyfact-base.workflow.json</code>, <code>workflows/partyfact-parallel.workflow.json</code>.</p>
+    <p>Databricks Enterprise Factory Templates. Four workflows in <code>workflows/</code>: Base, Parallel, Critic and Critic Parallel.</p>
   </div>
   <nav aria-label="Footer">
     <a href="index.html">Home</a><a href="getting-started.html">Getting started</a><a href="https://github.com/datasciencemonkey/deft">github.com/datasciencemonkey/deft</a>
