@@ -10,6 +10,7 @@ DEFT has four PartyFact [Omnigent](https://isaac.databricks.com) workflow templa
 | [`workflows/partyfact-parallel.workflow.json`](workflows/partyfact-parallel.workflow.json) | PartyFact Parallel: the same steps, but build → PR runs for up to floor(vCPUs/2) items at once. |
 | [`workflows/partyfact-critic.workflow.json`](workflows/partyfact-critic.workflow.json) | PartyFact Critic: Base plus a product critic at the end of each run (step 9, before the report). |
 | [`workflows/partyfact-critic-parallel.workflow.json`](workflows/partyfact-critic-parallel.workflow.json) | PartyFact Critic Parallel: Parallel plus the same end-of-run product critic. |
+| [`scripts/build_workflows.py`](scripts/build_workflows.py) | Builds the four workflow files from one shared text. To change a workflow, edit this and run it. |
 
 ## Quick start
 
