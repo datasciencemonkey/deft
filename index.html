@@ -399,6 +399,24 @@ footer .fine{grid-column:1/-1;max-width:none;display:flex;flex-wrap:wrap;gap:6px
 .static *,.static *::before,.static *::after{animation:none!important;transition:none!important}
 .static{scroll-behavior:auto}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ---------- watch (teaser video) ---------- */
+.watch{padding:96px 0 150px}
+.watch .head{text-align:center;display:flex;flex-direction:column;align-items:center;margin-left:auto;margin-right:auto}
+.watch .head .lede{margin-left:auto;margin-right:auto}
+.vframe{position:relative;max-width:1040px;margin:40px auto 0;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#050e11;border:1px solid rgba(255,255,255,.14);box-shadow:0 50px 140px -50px rgba(255,54,33,.6),0 0 0 6px rgba(255,54,33,.05)}
+.vframe::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.vframe video{display:block;width:100%;height:100%;object-fit:cover;background:#050e11}
+.vplay{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;border:0;cursor:pointer;background:var(--lava);color:#160503;place-items:center;box-shadow:0 18px 50px -12px rgba(255,54,33,.9),0 0 0 10px rgba(255,54,33,.16);transition:transform .2s}
+.vplay:hover{transform:translate(-50%,-50%) scale(1.06)}
+.vplay svg{width:34px;height:34px;margin-left:5px}
+.js .vframe.still:not(.engaged) .vplay{display:grid}
+.watch-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:30px}
+.watch-row .needs-js{display:none}
+.js .watch-row .needs-js{display:inline-flex}
+.watch-row .btn small{font:500 13px var(--mono);opacity:.75}
+.watch-row .btn svg{width:16px;height:16px}
+@media(max-width:600px){.watch{padding:72px 0 110px}.vframe{border-radius:16px;margin-top:28px}.vplay{width:72px;height:72px}.vplay svg{width:26px;height:26px}}
 </style>
 <script>
 (function(){var d=document,r=d.documentElement,s=/[?&]static\b/.test(location.search)||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),D=window.__deft={stat:s};r.className='js '+(s?'static':'anim');if(s)return;var L=['gsap','ScrollTrigger','SplitText','DrawSVGPlugin'],n=L.length;L.forEach(function(u){var e=d.createElement('script');e.src='https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/'+u+'.min.js';e.async=false;e.onload=e.onerror=function(){if(!--n){D.ready=1;if(D.go)D.go()}};d.head.appendChild(e)})})();
@@ -409,7 +427,7 @@ footer .fine{grid-column:1/-1;max-width:none;display:flex;flex-wrap:wrap;gap:6px
 <header class="nav" id="top"><div class="wrap">
   <a class="brand" href="index.html" aria-label="databricks DEFT, home">databricks<span>DEFT</span></a>
   <nav class="nav-links" id="navlinks" aria-label="Sections">
-    <a href="#value">What you get</a><a href="#factories">Factories</a><a href="#how">How it works</a><a href="#parallel">Parallel</a><a href="#next">What's next</a><a href="getting-started.html">Get started</a>
+    <a href="#watch">Watch</a><a href="#value">What you get</a><a href="#factories">Factories</a><a href="#how">How it works</a><a href="#parallel">Parallel</a><a href="#next">What's next</a><a href="getting-started.html">Get started</a>
   </nav>
   <a class="nav-cta" href="https://github.com/datasciencemonkey/deft" aria-label="View on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
   <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><i></i></button>
@@ -467,6 +485,24 @@ footer .fine{grid-column:1/-1;max-width:none;display:flex;flex-wrap:wrap;gap:6px
       <div class="stat"><strong><small>N&nbsp;=</small><span class="sr">N equals </span><b data-count="4" style="font-weight:inherit">4</b></strong><span>parallel workers on an 8-vCPU VM</span></div>
       <div class="stat"><strong data-count="4">4</strong><span>factory templates: Base, Parallel and their Critic versions</span></div>
       <div class="stat"><strong>0</strong><span>auto-merges. You review and merge.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="watch" class="lift dark deep watch">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow" data-reveal>Watch</p>
+      <h2 data-split>See DEFT in 90 seconds.</h2>
+      <p class="lede" data-reveal>Narrated, with captions on screen. It previews muted; press Watch with sound to hear it from the start.</p>
+    </div>
+    <div class="vframe">
+      <video id="teaser" src="video/deft-teaser.mp4#t=11.7" preload="metadata" playsinline muted controls aria-label="DEFT teaser video, 1 minute 34 seconds, narrated with captions"></video>
+      <button class="vplay" type="button" aria-label="Play the teaser with sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.8v14.4a1 1 0 0 0 1.53.85l11.2-7.2a1 1 0 0 0 0-1.7L8.53 3.95A1 1 0 0 0 7 4.8z"/></svg></button>
+    </div>
+    <div class="watch-row">
+      <button class="btn btn-lava magnetic needs-js" id="watch-sound" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.8v14.4a1 1 0 0 0 1.53.85l11.2-7.2a1 1 0 0 0 0-1.7L8.53 3.95A1 1 0 0 0 7 4.8z"/></svg><span>Watch with sound</span> <small>1:34</small></button>
+      <a class="btn btn-ghost magnetic" href="audio/deft-overview.mp3">Listen to the 6-minute overview</a>
     </div>
   </div>
 </section>
@@ -1028,6 +1064,30 @@ import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js').t
   canvas.addEventListener('webglcontextlost',function(e){e.preventDefault();running=false;cancelAnimationFrame(raf);hero.classList.remove('gl-on')});
   sync();
 }).catch(function(){});
+})();
+</script>
+<script>
+(function(){
+  var v=document.getElementById('teaser'),fr=v&&v.parentNode,btn=document.getElementById('watch-sound'),big=fr&&fr.querySelector('.vplay');
+  if(!v||!fr||!btn)return;
+  v.controls=false;
+  var label=btn.querySelector('span');
+  function engage(){
+    fr.classList.add('engaged');v.loop=false;v.muted=false;v.controls=true;
+    try{v.currentTime=0}catch(e){}
+    var p=v.play();if(p&&p.catch)p.catch(function(){});
+    btn.hidden=true;
+  }
+  btn.addEventListener('click',engage);big.addEventListener('click',engage);
+  v.addEventListener('ended',function(){if(fr.classList.contains('engaged')){label.textContent='Replay with sound';btn.hidden=false}});
+  var still=/[?&]static\b/.test(location.search)||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var c=navigator.connection;if(c&&(c.saveData||/(^|-)(2g|3g)$/.test(c.effectiveType||'')))still=true;
+  if(still||!('IntersectionObserver' in window)){fr.classList.add('still');return}
+  v.muted=true;v.loop=true;
+  new IntersectionObserver(function(es){es.forEach(function(e){
+    if(fr.classList.contains('engaged'))return;
+    if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){fr.classList.add('still')})}else{v.pause()}
+  })},{threshold:.35}).observe(fr);
 })();
 </script>
 </body>
