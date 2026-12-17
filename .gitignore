@@ -1,0 +1,12 @@
+# Secrets
+.env
+
+# Local tool state
+.omc/
+
+# Working files for the teaser and the audio overview. Only the finished media is published.
+scripts/build_video.mjs
+audio/*
+!audio/deft-overview.mp3
+video/*
+!video/deft-teaser.mp4

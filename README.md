@@ -4,7 +4,9 @@ DEFT has four PartyFact [Omnigent](https://isaac.databricks.com) workflow templa
 
 | File | What it is |
 |---|---|
-| [`index.html`](https://datasciencemonkey.github.io/deft/) | The homepage ([open it](https://datasciencemonkey.github.io/deft/)): what DEFT adds and what each factory is good for. |
+| [`index.html`](https://datasciencemonkey.github.io/deft/) | The homepage ([open it](https://datasciencemonkey.github.io/deft/)): a 90-second teaser video, what DEFT adds and what each factory is good for. |
+| [`video/deft-teaser.mp4`](https://datasciencemonkey.github.io/deft/#watch) | The 90-second teaser, narrated and captioned ([watch it](https://datasciencemonkey.github.io/deft/#watch)). |
+| [`audio/deft-overview.mp3`](https://datasciencemonkey.github.io/deft/audio/deft-overview.mp3) | A 6-minute audio overview of DEFT. |
 | [`getting-started.html`](https://datasciencemonkey.github.io/deft/getting-started.html) | The guide ([read it online](https://datasciencemonkey.github.io/deft/getting-started.html)): installs, setup, running and cloning. |
 | [`workflows/partyfact-base.workflow.json`](workflows/partyfact-base.workflow.json) | PartyFact (Base): 9 gated steps, one item at a time. |
 | [`workflows/partyfact-parallel.workflow.json`](workflows/partyfact-parallel.workflow.json) | PartyFact Parallel: the same steps, but build → PR runs for up to floor(vCPUs/2) items at once. |
