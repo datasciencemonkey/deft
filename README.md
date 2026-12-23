@@ -1,6 +1,6 @@
 # DEFT: Databricks Enterprise Factory Templates
 
-DEFT has four PartyFact [Omnigent](https://isaac.databricks.com) workflow templates for running an AI software factory with Claude Code on your VM. A Director session plans each work item, builds it with strict TDD in its own git worktree, checks it in the running app, and opens a PR. It never auto-merges.
+DEFT has four PartyFact [Omnigent](https://isaac.databricks.com) workflow templates for running an AI software factory with Claude Code on your VM (where you run your coding agent session). A Director session plans each work item, builds it with strict TDD in its own git worktree, checks it in the running app, and opens a PR. It never auto-merges.
 
 | File | What it is |
 |---|---|
@@ -28,8 +28,8 @@ The [getting-started guide](https://datasciencemonkey.github.io/deft/getting-sta
 
 ## FAQ
 
-**What is a VM?**
-Your own long-running dev VM in the cloud. Think of it as a workstation that stays up between sessions: your repos, CLI logins and Claude Code live there, and the factory's Director runs on it. It stops after 60 minutes idle (run `vm extend` on your Mac to keep it up), and an instance lasts at most 7 days. disposable VMs are the disposable, on-demand version.
+**Where does it run?**
+On your VM (where you run your coding agent session). It's a machine that stays up between sessions, with your repos, CLI logins and Claude Code on it, and the factory's Director runs there. Keep it running while the factory works.
 
 **Which template should I start with?**
 Base. Move to Parallel once you have several independent items queued. For an end-user check at the end of each run, use the Critic version of either.
@@ -56,7 +56,7 @@ Type `factory off`, and `factory on` to resume. Base and Critic finish the curre
 Workflow sharing is off on `<xxxxx>.databricks.com`, so everyone imports the JSON (Quick start, step 2). If you get `name_taken`, save it under a new name.
 
 **Should I use my GitHub account or my Databricks (EMU) one?**
-Either, per repo. On a VM, plain `github.com` is always your EMU `_data` account. For a personal account, use the `github.com-ghec` SSH alias.
+Either, per repo. Check which account plain `github.com` signs in as on your VM (`ssh -T git@github.com`), and use a separate SSH host alias, such as `github.com-ghec`, for the other one.
 
 **Superpowers or oh-my-claudecode?**
 The templates use Superpowers skills, so install it. oh-my-claudecode is optional and needs your own clone of the workflow.
@@ -67,17 +67,14 @@ In `.factory/<name>/` in your repo: `FACTORY.md`, `state.json` and `dashboard.ht
 **How do I customize it?**
 Save a copy under a new name instead of editing the original. Keep the step ids, and add steps with `depends_on`. Put project-specific rules in `FACTORY.md`, not the workflow. Limits: description ≤ 2,000 characters, ≤ 100 steps.
 
-**Does it work on disposable VMs?**
-Built and tested on a VM. On a new disposable VM, reinstall the Superpowers plugin, since plugin files don't sync.
-
 **My VM shut down overnight. Why?**
-VMs stop after 60 minutes idle. Run `vm extend overnight` or `vm extend workweek` on your Mac. An instance lasts at most 7 days.
+Many dev VMs stop when they've been idle for a while. Keep yours running, or extend it, before a long run. If it does stop, rerun the workflow: the factory resumes from `.factory/<name>/`.
 
 ## What's next
 
 This is the roadmap. None of it is built yet.
 
-- **Send work to sandboxes and microVMs.** Right now Parallel runs every worker on one VM, so floor(vCPUs/2) caps it. The next step is to give each item its own disposable machine (a disposable VM, or a Databricks Sandbox microVM) through Omnigent's managed sessions. Then quota sets the limit instead of one box. This needs three things:
+- **Send work to sandboxes and microVMs.** Right now Parallel runs every worker on one VM, so floor(vCPUs/2) caps it. The next step is to give each item its own disposable machine (such as a Databricks Sandbox microVM) through Omnigent's managed sessions. Then quota sets the limit instead of one box. This needs three things:
   - a worker version of the template that runs plan → build → PR for one item and never waits for input
   - remote claims, so two machines never pick up the same item
   - plugin setup on every new sandbox
