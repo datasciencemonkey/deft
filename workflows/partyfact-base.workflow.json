@@ -1,6 +1,5 @@
 {
   "_export": {
-    "source_server": "https://isaac.databricks.com/api/2.0/omnigent",
     "exported_at": "2026-12-15",
     "how_to_import": "See getting-started.html: in an Omnigent session, save this file's name, description and steps verbatim with sys_workflow_save.",
     "rewrite": "2026-12-15: rewritten for brevity and clarity; an independent Opus check rated it VERY CONFIDENT that behavior is unchanged."

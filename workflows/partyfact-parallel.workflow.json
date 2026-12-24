@@ -1,6 +1,5 @@
 {
   "_export": {
-    "source_server": "https://isaac.databricks.com/api/2.0/omnigent",
     "exported_at": "2026-12-15",
     "based_on": "PartyFact (Base). Its text is a byte-prefix of every step goal; ids, names and depends_on are unchanged.",
     "scope": "Inner loop (steps 4-7) runs up to floor(vCPUs/2) items in parallel; parallel: 1 (default) = PartyFact (Base).",

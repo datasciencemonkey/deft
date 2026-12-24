@@ -1,6 +1,6 @@
 # DEFT: Databricks Enterprise Factory Templates
 
-DEFT has four PartyFact [Omnigent](https://isaac.databricks.com) workflow templates for running an AI software factory with Claude Code on your VM (where you run your coding agent session). A Director session plans each work item, builds it with strict TDD in its own git worktree, checks it in the running app, and opens a PR. It never auto-merges.
+DEFT has four PartyFact [Omnigent](https://github.com/omnigent-ai/omnigent) workflow templates for running an AI software factory with Claude Code on your VM (where you run your coding agent session). A Director session plans each work item, builds it with strict TDD in its own git worktree, checks it in the running app, and opens a PR. It never auto-merges.
 
 | File | What it is |
 |---|---|
@@ -16,8 +16,8 @@ DEFT has four PartyFact [Omnigent](https://isaac.databricks.com) workflow templa
 
 ## Quick start
 
-1. Install the Omnigent host (`isaac omni start`), the Superpowers plugin (`/plugin install superpowers@anthropic-plugin-directory`), Databricks CLI ≥ 1.31.0, and the GitHub CLI (`gh auth login`).
-2. Import the templates you want. In an Omnigent session (`isaac omni claude`), send:
+1. Install [Omnigent](https://github.com/omnigent-ai/omnigent#quick-start) 0.27 or newer and start it (`omnigent start`). Then install the Superpowers plugin (`/plugin install superpowers@claude-plugins-official`), Databricks CLI ≥ 1.31.0, and the GitHub CLI (`gh auth login`). If your company already runs Omnigent, use its setup and start commands instead.
+2. Import the templates you want. From your clone of this repo, open an Omnigent session (`omnigent claude`) and send:
    > Read `workflows/partyfact-base.workflow.json` and save it as my workflow with `sys_workflow_save`, using its name, description and steps verbatim. Don't run it.
 
    Then do the same for any other file in `workflows/`.
@@ -53,10 +53,10 @@ No. It pushes feature branches and opens PRs.
 Type `factory off`, and `factory on` to resume. Base and Critic finish the current commit, then stop. Parallel and Critic Parallel stop starting new items; running workers finish theirs.
 
 **Why can't I see a teammate's workflow in Omnigent?**
-Workflow sharing is off on `<xxxxx>.databricks.com`, so everyone imports the JSON (Quick start, step 2). If you get `name_taken`, save it under a new name.
+Saved workflows belong to the person who saved them. Import the JSON yourself (Quick start, step 2), or ask your teammate to share it if your Omnigent server has sharing turned on. If you get `name_taken`, save it under a new name.
 
-**Should I use my GitHub account or my Databricks (EMU) one?**
-Either, per repo. Check which account plain `github.com` signs in as on your VM (`ssh -T git@github.com`), and use a separate SSH host alias, such as `github.com-ghec`, for the other one.
+**What if I have two GitHub accounts?**
+Pick one per repo. Check which account plain `github.com` signs in as on your VM (`ssh -T git@github.com`), and set up a separate SSH host alias, such as `github.com-work`, for the other one.
 
 **Superpowers or oh-my-claudecode?**
 The templates use Superpowers skills, so install it. oh-my-claudecode is optional and needs your own clone of the workflow.

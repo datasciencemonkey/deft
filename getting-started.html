@@ -438,9 +438,9 @@ footer .fine{grid-column:1/-1;max-width:none;display:flex;flex-wrap:wrap;gap:6px
       <article class="icard paper" data-reveal>
         <h3>Your VM, running an Omnigent host <span class="badge hot">Required</span></h3>
         <div class="col"><p class="lab">Install</p>
-          <div class="code"><pre>isaac omni start</pre></div>
-          <p>Signs in and registers the machine. Or run it as a service:</p>
-          <div class="code"><pre>omnigent host enable</pre></div></div>
+          <div class="code"><pre>curl -fsSL https://raw.githubusercontent.com/omnigent-ai/omnigent/main/scripts/install_oss.sh | sh
+omnigent start</pre></div>
+          <p>Starts <a href="https://github.com/omnigent-ai/omnigent">Omnigent</a> (0.27 or newer) and registers the machine. If your company already runs Omnigent, use its setup and start commands instead.</p></div>
         <div class="col"><p class="lab">Check</p>
           <div class="code"><pre>omnigent host status</pre></div></div>
       </article>
@@ -448,7 +448,7 @@ footer .fine{grid-column:1/-1;max-width:none;display:flex;flex-wrap:wrap;gap:6px
         <h3>Claude Code + the Superpowers plugin <span class="badge hot">Required</span></h3>
         <div class="col"><p class="lab">Install</p>
           <p>Inside Claude Code:</p>
-          <div class="code"><pre>/plugin install superpowers@anthropic-plugin-directory</pre></div></div>
+          <div class="code"><pre>/plugin install superpowers@claude-plugins-official</pre></div></div>
         <div class="col"><p class="lab">Check</p>
           <p>Skills must be listed:</p>
           <ul class="skills"><li>brainstorming</li><li>writing-plans</li><li>using-git-worktrees</li><li>subagent-driven-development</li><li>test-driven-development</li><li>verification-before-completion</li><li>finishing-a-development-branch</li></ul>
@@ -504,28 +504,25 @@ databricks current-user me --profile &lt;profile&gt;</pre></div></div>
     </div>
     <ol class="steps">
       <li data-reveal><h3>Pick a git identity for each repo</h3>
-        <p><b>Personal GitHub:</b> this should answer "Hi &lt;you&gt;!"</p>
-        <div class="code"><pre>ssh -T git@github.com-ghec</pre></div>
-        <p>Then point the remote at it:</p>
-        <!-- rendered text of the next block: git remote set-url origin git@github.com-ghec:<you>/<repo>.git -->
-        <div class="code"><pre>git remote set-url origin git@github.com-ghec:&lt;you&gt;/&lt;repo&gt;.git</pre></div>
-        <p><b>Databricks (EMU) account:</b> use a plain <code>github.com</code> remote.</p>
-        <div class="code"><pre>git@github.com:&lt;databricks-org&gt;/&lt;repo&gt;.git</pre></div>
+        <p><b>One GitHub account:</b> check that this answers with your username.</p>
+        <div class="code"><pre>ssh -T git@github.com</pre></div>
+        <p><b>Two accounts:</b> add an SSH host alias for the second one in <code>~/.ssh/config</code>, such as <code>github.com-work</code>, and point the remote at it:</p>
+        <div class="code"><pre>git remote set-url origin git@github.com-work:&lt;owner&gt;/&lt;repo&gt;.git</pre></div>
         <p><b>Either way,</b> set the repo-local author:</p>
         <div class="code"><pre>git config user.name "&lt;name&gt;"
-git config user.email "&lt;email&gt;"</pre></div>
-        <p>To see which account plain github.com signs in as on your VM, run <code>ssh -T git@github.com</code>.</p></li>
+git config user.email "&lt;email&gt;"</pre></div></li>
       <li data-reveal><h3>Keep your VM running</h3>
         <p>The Director runs on your VM, so it has to stay up while the factory works. If your VM stops when idle, extend it before a long run.</p></li>
       <li data-reveal id="import"><h3>Import the templates into Omnigent</h3>
-        <p>Sharing is off on isaac.databricks.com, so each person imports. Open any Omnigent session:</p>
-        <div class="code"><pre>isaac omni claude</pre></div>
+        <p>Each person imports their own copy. Clone this kit and open an Omnigent session in it:</p>
+        <div class="code"><pre>git clone https://github.com/datasciencemonkey/deft.git
+cd deft &amp;&amp; omnigent claude</pre></div>
         <p>Send:</p>
         <div class="code say-b"><pre>Read `workflows/partyfact-base.workflow.json` from this kit and save it as my workflow with `sys_workflow_save`, using its name, description and steps verbatim. Don't run it.</pre></div>
         <ul class="dots"><li><b>PartyFact (Base)</b>: 9 steps, one item at a time.</li><li><b>PartyFact Parallel</b>: the same 9 steps; steps 5&ndash;7 run for several items at once.</li><li><b>PartyFact Critic</b> and <b>PartyFact Critic Parallel</b>: Base and Parallel plus a product critic at step 9, just before the report (10 steps).</li></ul>
         <p>Repeat for any other template you want: <code>partyfact-parallel</code>, <code>partyfact-critic</code> or <code>partyfact-critic-parallel</code> (each a <code>.workflow.json</code> in <code>workflows/</code>). On <code>name_taken</code>, save under a new name.</p></li>
       <li data-reveal><h3>Run it</h3>
-        <div class="code"><pre>cd ~/src/&lt;repo&gt; &amp;&amp; isaac omni claude</pre></div>
+        <div class="code"><pre>cd ~/src/&lt;repo&gt; &amp;&amp; omnigent claude</pre></div>
         <p>Then send:</p>
         <div class="code say-b"><pre>Run the PartyFact (Base) workflow. Factory `&lt;name&gt;`, repo `&lt;owner&gt;/&lt;repo&gt;`, profile `&lt;profile&gt;`, tracker `github`.</pre></div>
         <ul class="dots"><li>Trackers: <code>github</code>, <code>jira</code> or <code>prompt</code></li><li>PR style: ready or draft</li><li>Watch mode: on or off</li></ul>
@@ -617,9 +614,9 @@ git config user.email "&lt;email&gt;"</pre></div>
           <li><b>Base and Critic:</b> finish the current commit, then stop.</li>
           <li><b>Parallel and Critic Parallel:</b> stop starting new items; running workers finish theirs.</li></ul></div></div></div></div>
       <div class="faq-item"><h3><button class="faq-q" type="button" id="q6" aria-expanded="true" aria-controls="a6">Why can't I see a teammate's workflow in Omnigent?<i aria-hidden="true"></i></button></h3>
-        <div class="faq-a" id="a6" role="region" aria-labelledby="q6"><div><div class="in"><p>Workflow sharing is off on <code>&lt;xxxxx&gt;.databricks.com</code>. Everyone imports the JSON (<a href="#import">Setup, step 3</a>). If you get <code>name_taken</code>, save it under a new name.</p></div></div></div></div>
-      <div class="faq-item"><h3><button class="faq-q" type="button" id="q7" aria-expanded="true" aria-controls="a7">My GitHub account or Databricks' (EMU) account?<i aria-hidden="true"></i></button></h3>
-        <div class="faq-a" id="a7" role="region" aria-labelledby="q7"><div><div class="in"><p>Either one, chosen per repo. Check which account plain <code>github.com</code> signs in as on your VM (<code>ssh -T git@github.com</code>), and use a separate SSH host alias, such as <code>github.com-ghec</code>, for the other one.</p></div></div></div></div>
+        <div class="faq-a" id="a6" role="region" aria-labelledby="q6"><div><div class="in"><p>Saved workflows belong to the person who saved them. Import the JSON yourself (<a href="#import">Setup, step 3</a>), or ask your teammate to share it if your Omnigent server has sharing turned on. If you get <code>name_taken</code>, save it under a new name.</p></div></div></div></div>
+      <div class="faq-item"><h3><button class="faq-q" type="button" id="q7" aria-expanded="true" aria-controls="a7">What if I have two GitHub accounts?<i aria-hidden="true"></i></button></h3>
+        <div class="faq-a" id="a7" role="region" aria-labelledby="q7"><div><div class="in"><p>Pick one per repo. Check which account plain <code>github.com</code> signs in as on your VM (<code>ssh -T git@github.com</code>), and set up a separate SSH host alias, such as <code>github.com-work</code>, for the other one.</p></div></div></div></div>
       <div class="faq-item"><h3><button class="faq-q" type="button" id="q8" aria-expanded="true" aria-controls="a8">Superpowers or oh-my-claudecode?<i aria-hidden="true"></i></button></h3>
         <div class="faq-a" id="a8" role="region" aria-labelledby="q8"><div><div class="in"><p>The templates use Superpowers skills, so install it. oh-my-claudecode is optional and would need your own clone of the workflow.</p></div></div></div></div>
       <div class="faq-item"><h3><button class="faq-q" type="button" id="q9" aria-expanded="true" aria-controls="a9">Where does the factory keep its state?<i aria-hidden="true"></i></button></h3>
