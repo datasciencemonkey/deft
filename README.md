@@ -28,6 +28,9 @@ The [getting-started guide](https://datasciencemonkey.github.io/deft/getting-sta
 
 ## FAQ
 
+**Do you work at Databricks?**
+Use [this repo](https://github.com/databricks-field-eng/partner-eng-sa/tree/main/projects/deft) instead. It has the same workflows with the internal setup steps. The link only opens for Databricks employees with access.
+
 **Where does it run?**
 On your VM (where you run your coding agent session). It's a machine that stays up between sessions, with your repos, CLI logins and Claude Code on it, and the factory's Director runs there. Keep it running while the factory works.
 
